@@ -1,0 +1,13 @@
+{
+ "number": "+15551234567",
+ "now": 1800000000,
+ "sender_sign_pub": "BMDihWVfdzg3BBkKtULf8CmoqK43N2hdaIprkcwnWl+XEbaFmiv4YhHMx+MvLXs29CVVMLSbB+uVAEFunir4mmI=",
+ "sender_dh_pub": "BKtOKYpArjkricxbX49v0Qvwd7WsobV5YAanE3aI6D9M70Autl0VLlLLhc8oAfrQ33sWql2H5/kiEfUOapZOXwA=",
+ "plain_sha256": "f03e3ef6b720a9840fe0a430739db8143e083b1e4033d72c6e987d28c6ff9b6e",
+ "plain_len": 1782,
+ "fps": 30,
+ "w": 64,
+ "h": 48,
+ "n": 4,
+ "chunk": 256
+}
