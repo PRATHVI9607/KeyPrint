@@ -38,5 +38,12 @@ class FaceGate:
     def verify(self, live: np.ndarray, live_ok: bool = True) -> bool:
         if not live_ok or not os.path.exists(self.path):
             return False
-        t = np.array(json.load(open(self.path)))
-        return float(t @ (live / np.linalg.norm(live))) >= self.threshold
+        try:
+            with open(self.path) as f:
+                t = np.array(json.load(f), dtype=float)
+        except (OSError, ValueError):
+            return False
+        n = np.linalg.norm(live)
+        if live.shape != t.shape or not np.isfinite(n) or n == 0:
+            return False  # wrong size / zero / NaN embedding never passes
+        return float(t @ (live / n)) >= self.threshold

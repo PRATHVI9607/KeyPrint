@@ -71,13 +71,18 @@ class Encoder:
         self.p.stdin.write(np.ascontiguousarray(frames).tobytes())
 
     def finish(self) -> bytes:
-        self.p.stdin.close()
-        if self.p.wait() != 0:
-            raise RuntimeError("ffmpeg encode failed")
-        with open(self.path, "rb") as f:
-            data = f.read()
-        os.remove(self.path)
-        return data
+        try:
+            self.p.stdin.close()
+            if self.p.wait(timeout=600) != 0:
+                raise RuntimeError("ffmpeg encode failed")
+            with open(self.path, "rb") as f:
+                return f.read()
+        except subprocess.TimeoutExpired:
+            self.p.kill()
+            raise RuntimeError("ffmpeg encode timed out")
+        finally:  # never leak the temp file, even on failure
+            if os.path.exists(self.path):
+                os.remove(self.path)
 
 
 def split_gops(raw: bytes):

@@ -364,3 +364,16 @@ def test_capsule_and_header_signature_domain_separation(env):
     with pytest.raises(GateError) as e:
         opens(env, P("t3.kpf"))
     assert e.value.gate == "capsule-signature"
+
+
+def test_face_verify_rejects_degenerate(tmp_path):
+    import numpy as np
+    from keyprint.face import FaceGate
+    g = FaceGate(str(tmp_path / "t.json"))
+    g.enrol(np.ones(128))
+    assert g.verify(np.ones(128))
+    assert not g.verify(np.zeros(128))
+    assert not g.verify(np.full(128, np.nan))
+    assert not g.verify(np.ones(64))
+    (tmp_path / "t.json").write_text("not json")
+    assert not g.verify(np.ones(128))
