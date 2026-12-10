@@ -161,7 +161,7 @@ intended phone, refuse tampering, and point back to the recipient if it leaks.
 **The flow in this demo**
 1. **Protect** - the sender encodes 1-second segments; chosen segments get two invisibly marked variants (A/B); the
    whole container is encrypted and signed.
-2. **Enrol** - recipients' keys are pinned with a 6-digit code check; phone number and face are registered.
+2. **Enrol** - recipients' keys are pinned with a 12-digit code check; phone number and face are registered.
 3. **Share** - one file per recipient, holding *their* A/B pattern, sealed to their phone key and number.
 4. **Open** - the receiver passes seven gates in order, face before any content key is used.
 5. **Leak & trace** - a leaked, re-encoded copy is matched back to the recipient.
@@ -256,7 +256,7 @@ def page_protect():
 def page_enrol():
     st.header("2 · Enrol recipients (on their own phones)")
     st.write("Each recipient's phone makes a hardware key pair and registers the owner's face **locally**. "
-             "The key reaches the sender by QR or message; both people read a 6-digit code aloud, so a swapped key is caught.")
+             "The key reaches the sender by QR or message; both people read a 12-digit code aloud, so a swapped key is caught.")
     m = meta()
     if "protect" not in m:
         st.warning("Protect a video first.")
@@ -283,7 +283,7 @@ def page_enrol():
                 rc.face.enrol(face.simulated_embedding(name, 0.0))
             rc.pin_sender(s.card(), s.card()["code"])
             card = rc.card()
-            typed = "000000" if swap else card["code"]
+            typed = "0000-0000-0000" if swap else card["code"]
             st.write(f"Code shown on {name}'s phone: **{card['code']}** · code typed on the sender's phone: **{typed}**")
             s.add_contact(name, number, card, typed)
             save_meta(m)

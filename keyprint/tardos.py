@@ -2,13 +2,12 @@
 
 Each recipient's code word is drawn independently, which is why a new recipient can be
 added later without touching anyone else. Erased positions (segments the detector could
-not read) are skipped. The decision threshold uses a Gaussian approximation of the innocent
-score distribution; with few usable segments the approximation is rough, so treat the
-reported z-values as indicative and use the matched-segment counts as a cross-check.
+not read) are skipped. The decision threshold is a Hoeffding bound on the innocent score
+(sum of independent bounded terms), union-bounded over the recipients. It is distribution
+free, so it stays valid when small cutoffs make the tails heavy; it is conservative, i.e.
+the real false-accusation rate is below `false_accuse` (see tests/test_security.py).
 """
 import math
-
-from scipy.stats import norm
 
 
 def term(x, y, p):
@@ -27,6 +26,8 @@ def accuse(users, y, p, false_accuse=1e-6):
         match = sum(1 for i in y if i in code and code[i] == y[i])
         out.append({"user": name, "score": s, "z": s / math.sqrt(m) if m else 0.0, "matched": match})
     out.sort(key=lambda r: -r["z"])
-    thr = float(norm.isf(false_accuse / max(1, len(users))))
+    # Hoeffding: P(S >= t) <= exp(-2 t^2 / sum(w_i^2)), term range w_i = 1/sqrt(p(1-p)).
+    w2 = sum(1 / (p[i] * (1 - p[i])) for i in y)
+    thr = math.sqrt(0.5 * w2 * math.log(max(1, len(users)) / false_accuse) / m) if m else math.inf
     accused = [r["user"] for r in out if r["z"] >= thr]
     return {"ranking": out, "threshold_z": thr, "accused": accused, "usable_segments": m}

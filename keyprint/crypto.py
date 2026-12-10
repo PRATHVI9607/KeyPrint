@@ -5,6 +5,8 @@ composition, which is documented in PRD.md section 8. This is research code: it 
 not been audited and the capsule construction is HPKE-style, not RFC 9180 conformant.
 """
 import hashlib
+import hmac
+import json
 import os
 import struct
 
@@ -58,9 +60,36 @@ def verify_sig(pub: bytes, data: bytes, sig: bytes) -> bool:
 
 
 def short_code(pub: bytes) -> str:
-    """6-digit code both people read out to each other to detect a swapped key."""
-    d = hashlib.sha256(b"KP1/code" + pub).digest()
-    return f"{int.from_bytes(d[:4], 'big') % 1000000:06d}"
+    """48-bit code (12 hex digits, grouped 4-4-4) both people read out to detect a swapped key.
+    ~2^48 keypairs to grind a collision, versus ~1e6 for the old 6-digit code."""
+    h = hashlib.sha256(b"KP1/code" + pub).hexdigest()[:12]
+    return f"{h[:4]}-{h[4:8]}-{h[8:]}"
+
+
+def code_matches(a: str, b: str) -> bool:
+    """Constant-time comparison, ignoring case, spaces and dashes."""
+    n = lambda s: "".join(c for c in str(s).lower() if c not in " -").encode()
+    return hmac.compare_digest(n(a), n(b))
+
+
+def write_private(path: str, data: bytes):
+    """Atomic write (tmp + rename), mode 0600."""
+    tmp = f"{path}.{os.getpid()}.tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def write_json(path: str, obj):
+    write_private(path, json.dumps(obj).encode())
 
 
 class SoftKeystore:

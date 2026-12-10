@@ -5,6 +5,7 @@ import json
 import math
 import os
 import random
+import re
 import struct
 import time
 
@@ -54,13 +55,14 @@ class Sender:
         return {"sign_pub": b64(sp), "dh_pub": b64(dp), "code": crypto.short_code(sp + dp)}
 
     def add_contact(self, name, number, receiver_card, typed_code):
-        """The sender types the 6-digit code the recipient reads out. A mismatch means the key
-        was swapped on the way, so the contact is refused."""
+        """The sender types the 12-digit code the recipient reads out. A mismatch means the key
+        was swapped on the way, so the contact is refused. The phone number is public: it is only
+        a binding label mixed into the capsule key, not a secret second factor."""
         pub = unb64(receiver_card["pub"])
-        if crypto.short_code(pub) != typed_code:
+        if not crypto.code_matches(crypto.short_code(pub), typed_code):
             raise PermissionError("short code mismatch: possible key swap")
         self.contacts[name] = {"pub": b64(pub), "number": norm_number(number)}
-        json.dump(self.contacts, open(self.cpath, "w"))
+        crypto.write_json(self.cpath, self.contacts)
 
     # ---------------------------------------------------------------- protect (M1, M2, M5, M6)
     def protect(self, src, out, fraction=0.5, alpha=1.5, crf=23, fps=30, w=640, h=360, max_seconds=None, cutoff=0.5):
@@ -106,7 +108,7 @@ class Sender:
         header = {"magic": "KPF1", "v": 1, "video_id": vid.hex(), "sender_sign_pub": b64(self.sign_ks.public_bytes()),
                   "sender_dh_pub": b64(self.dh_ks.public_bytes()), "merkle_root": root.hex(),
                   "chunk": crypto.CHUNK, "body_len": len(body)}
-        header["sig"] = self.sign_ks.sign(container.canon(header)).hex()
+        header["sig"] = self.sign_ks.sign(container.hdr_msg(header)).hex()
         container.write(out, header, body, [])
         t_end = time.time()
 
@@ -116,16 +118,26 @@ class Sender:
         p = {str(i): (0.5 if lo >= 0.5 else
                       math.sin(random.SystemRandom().uniform(math.asin(math.sqrt(lo)), math.acos(math.sqrt(lo)))) ** 2)
              for i in dual}
-        rec = {"video_id": vid.hex(), "ms": b64(crypto.wrap(self.wrap_key, ms)), "n": nseg, "fps": fps, "w": w, "h": h,
+        rec = {"video_id": vid.hex(), "ms": b64(crypto.wrap(self.wrap_key, ms, vid)), "n": nseg, "fps": fps, "w": w, "h": h,
                "dual": dual, "alpha": alpha, "p": p, "recipients": {}, "merkle_root": root.hex()}
-        json.dump(rec, open(os.path.join(self.home, "videos", vid.hex() + ".json"), "w"))
+        crypto.write_json(os.path.join(self.home, "videos", vid.hex() + ".json"), rec)
         return {"video_id": vid.hex(), "segments": nseg, "dual": len(dual), "bytes": os.path.getsize(out),
                 "t_read_schedule": t_sched - t0, "t_encode": t_enc - t_sched, "t_seal": t_end - t_enc}
 
     def _record(self, vid_hex):
+        if not isinstance(vid_hex, str) or not re.fullmatch("[0-9a-f]{32}", vid_hex):
+            raise ValueError("invalid video_id")
         path = os.path.join(self.home, "videos", vid_hex + ".json")
         rec = json.load(open(path))
-        return rec, path, crypto.unwrap(self.wrap_key, unb64(rec["ms"]))
+        return rec, path, crypto.unwrap(self.wrap_key, unb64(rec["ms"]), bytes.fromhex(vid_hex))
+
+    def _read_master(self, kpf):
+        """Read a master container; refuse it unless our own key signed its header."""
+        header, body, _, _ = container.read(kpf)
+        if header.get("sender_sign_pub") != b64(self.sign_ks.public_bytes()) or not crypto.verify_sig(
+                self.sign_ks.public_bytes(), container.hdr_msg(header), bytes.fromhex(header.get("sig", ""))):
+            raise ValueError("master header signature invalid")
+        return header, body
 
     # ---------------------------------------------------------------- share (M4, M7)
     def share(self, master, contact, out, face_required=True, valid_days=30):
@@ -135,7 +147,7 @@ class Sender:
         variant per segment, re-sealed under a fresh per-recipient key, so the recipient cannot
         tell which segments were dual, never receives the other variant, and the ciphertext of
         every copy is different."""
-        header, body, _, _ = container.read(master)
+        header, body = self._read_master(master)
         rec, rpath, ms = self._record(header["video_id"])
         if contact in rec["recipients"]:
             raise ValueError(f"{contact} already has a copy of this video")
@@ -162,7 +174,7 @@ class Sender:
         h2 = {"magic": "KPF1", "v": 2, "video_id": rec["video_id"], "copy_id": os.urandom(8).hex(),
               "sender_sign_pub": b64(self.sign_ks.public_bytes()), "sender_dh_pub": b64(self.dh_ks.public_bytes()),
               "merkle_root": crypto.merkle_root(new).hex(), "chunk": crypto.CHUNK, "body_len": len(body2)}
-        h2["sig"] = self.sign_ks.sign(container.canon(h2)).hex()
+        h2["sig"] = self.sign_ks.sign(container.hdr_msg(h2)).hex()
         rpub = unb64(c["pub"])
         static = self.dh_ks.ecdh(crypto.load_pub(rpub))
         tag = hkdf(static, b"KP1/tag" + vid, 16)
@@ -170,18 +182,18 @@ class Sender:
         plain = json.dumps({"ck": ck.hex(), "face_required": face_required,
                             "not_after": int(time.time() + valid_days * 86400)}).encode()
         blob = crypto.capsule_seal(rpub, plain, vid, binding)
-        sig = self.sign_ks.sign(tag + blob)
+        sig = self.sign_ks.sign(container.cap_msg(h2, tag, blob))
         container.write(out, h2, body2, [(tag, sig, blob)])
         rec["recipients"][contact] = {"code": {str(i): b for i, b in code.items()}, "tag": tag.hex(),
                                       "copy_id": h2["copy_id"], "shared_at": int(time.time())}
-        json.dump(rec, open(rpath, "w"))
+        crypto.write_json(rpath, rec)
         return {"contact": contact, "file_bytes": os.path.getsize(out), "capsule_bytes": len(blob), "copy_id": h2["copy_id"]}
 
     # ---------------------------------------------------------------- trace
     def build_refs(self, kpf):
         """Decode both variants of every dual segment; the average is the reference that a
         leaked copy is compared against."""
-        header, body, _, _ = container.read(kpf)
+        header, body = self._read_master(kpf)
         rec, _, ms = self._record(header["video_id"])
         vid = bytes.fromhex(rec["video_id"])
         inner = crypto.stream_open(crypto.container_key(ms, vid), vid, body)

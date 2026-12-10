@@ -1,5 +1,7 @@
 """Adversarial and statistical tests. Each test names the attack it covers (K-numbers refer to PRD.md section 10)."""
 import json
+import re
+import stat
 import os
 import random
 import struct
@@ -222,3 +224,143 @@ def test_innocent_scores_are_standardised():
     y = {i: int(rng.random() < 0.5) for i in range(m)}
     z = [sum(tardos.term(int(rng.random() < p[i]), y[i], p[i]) for i in range(m)) / np.sqrt(m) for _ in range(trials)]
     assert abs(np.mean(z)) < 0.08 and 0.9 < np.std(z) < 1.1
+
+
+# ---------------------------------------------------------------- audit fixes (exploit tests)
+def test_pin_sender_recomputes_code(env, tmp_path):
+    """Forged card: attacker keys, but the honest sender's code copied in."""
+    asha, mallory = env["asha"], env["mallory"]
+    card = dict(mallory.card(), code=asha.card()["code"])
+    r = Receiver(str(tmp_path / "r"), "+91 1")
+    with pytest.raises(PermissionError):
+        r.pin_sender(card, asha.card()["code"])
+    r.pin_sender(asha.card(), asha.card()["code"].replace("-", " ").upper())  # honest card, loosely typed
+
+
+def test_short_code_has_40_bits_by_construction():
+    c = crypto.short_code(os.urandom(130))
+    assert re.fullmatch(r"[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}", c)
+    assert 4 * len(c.replace("-", "")) >= 40
+
+
+def test_tardos_threshold_conservative_monte_carlo():
+    """>=2e6 innocent trials on heavy-tailed biases: empirical per-user false-accuse rate <= nominal."""
+    rng = np.random.default_rng(7)
+    m, N, fa = 12, 10, 1e-3
+    p = _p(rng, m, 0.05)
+    y = {i: int(rng.random() < 0.5) for i in range(m)}
+    thr = tardos.accuse({u: {} for u in range(N)}, y, p, fa)["threshold_z"]
+    pv = np.array([p[i] for i in range(m)])
+    yv = np.array([y[i] for i in range(m)])
+    g1, g0 = np.sqrt((1 - pv) / pv), np.sqrt(pv / (1 - pv))
+    hits, trials = 0, 2_000_000
+    for _ in range(4):
+        x = rng.random((trials // 4, m)) < pv
+        t = np.where(yv == 1, np.where(x, g1, -g0), np.where(~x, g0, -g1))
+        hits += int((t.sum(1) / np.sqrt(m) >= thr).sum())
+    assert hits / trials <= fa / N
+
+
+def test_state_files_atomic_and_private(env):
+    rec = env["P"]("asha", "videos")
+    for f in os.listdir(rec):
+        assert stat.S_IMODE(os.stat(os.path.join(rec, f)).st_mode) == 0o600
+        assert not f.endswith(".tmp")
+    assert stat.S_IMODE(os.stat(env["asha"].cpath).st_mode) == 0o600
+    assert stat.S_IMODE(os.stat(env["P"]("ravi", "sender_pins.json")).st_mode) == 0o600
+
+
+def test_fuzz_2000_mutations_only_gateerror_or_identical(env):
+    P = env["P"]
+    good = opens(env, P("v1.kpf"))["stream"]
+    raw = open(P("v1.kpf"), "rb").read()
+    rnd = random.Random(99)
+    for k in range(2000):
+        t = bytearray(raw)
+        kind = k % 4
+        if kind == 0:
+            t[rnd.randrange(len(raw))] ^= 1 << rnd.randrange(8)
+        elif kind == 1:                                   # hit the framing fields
+            pos = rnd.choice([rnd.randrange(0, 16), len(raw) - rnd.randrange(1, 17)])
+            t[pos] = rnd.randrange(256)
+        elif kind == 2:
+            t = t[:rnd.randrange(len(raw))]
+        else:
+            t[rnd.randrange(len(raw)):0] = os.urandom(rnd.randrange(1, 40))
+        open(P("fz2.kpf"), "wb").write(t)
+        try:
+            assert opens(env, P("fz2.kpf"))["stream"] == good
+        except GateError:
+            pass
+
+
+def test_container_giant_lengths_are_gateerrors(env):
+    P = env["P"]
+    raw = bytearray(open(P("v1.kpf"), "rb").read())
+    raw[-16:-12] = b"\xff\xff\xff\xff"                    # absurd capsule count
+    open(P("fz3.kpf"), "wb").write(raw)
+    with pytest.raises(GateError):
+        opens(env, P("fz3.kpf"))
+    open(P("fz3.kpf"), "wb").write(b"KPF1\x00\x00\x00\x02[" * 1 + b"[" * 100000 + b"KPE1")
+    with pytest.raises(GateError):
+        opens(env, P("fz3.kpf"))
+
+
+def _resign(env, header):
+    header["sig"] = env["asha"].sign_ks.sign(container.hdr_msg(header)).hex()
+
+
+def test_master_header_signature_and_video_id_checked(env):
+    P, asha = env["P"], env["asha"]
+    h, body, _, _ = container.read(P("m1.kpf"))
+    bad = dict(h, merkle_root="00" * 32)                  # tampered, signature stale
+    container.write(P("bad1.kpf"), bad, body, [])
+    with pytest.raises(ValueError, match="signature"):
+        asha.build_refs(P("bad1.kpf"))
+    with pytest.raises(ValueError, match="signature"):
+        asha.share(P("bad1.kpf"), "Ravi", P("o.kpf"))
+    bad = dict(h, video_id="../../../tmp/x")
+    _resign(env, bad)
+    container.write(P("bad2.kpf"), bad, body, [])
+    with pytest.raises(ValueError, match="video_id"):
+        asha.build_refs(P("bad2.kpf"))
+
+
+def test_ms_wrap_bound_to_video_id(env):
+    asha, P = env["asha"], env["P"]
+    h1, *_ = container.read(P("m1.kpf"))
+    h2, *_ = container.read(P("m2.kpf"))
+    d = P("asha", "videos")
+    r1 = json.load(open(os.path.join(d, h1["video_id"] + ".json")))
+    f2 = os.path.join(d, h2["video_id"] + ".json")
+    r2 = json.load(open(f2))
+    json.dump(dict(r2, ms=r1["ms"]), open(f2, "w"))       # splice record 1's wrapped ms into record 2
+    try:
+        with pytest.raises(Exception):
+            asha._record(h2["video_id"])
+    finally:
+        json.dump(r2, open(f2, "w"))
+        os.chmod(f2, 0o600)
+
+
+def test_capsule_and_header_signature_domain_separation(env):
+    P, asha = env["P"], env["asha"]
+    h, body, caps, _ = container.read(P("v1.kpf"))
+    tag, sig, blob = caps[0]
+    # old-style signature over tag+blob only must be refused
+    container.write(P("t1.kpf"), h, body, [(tag, asha.sign_ks.sign(tag + blob), blob)])
+    with pytest.raises(GateError) as e:
+        opens(env, P("t1.kpf"))
+    assert e.value.gate == "capsule-signature"
+    # old-style header signature (no domain prefix) must be refused
+    h2 = dict(h); h2["sig"] = asha.sign_ks.sign(container.canon(h2)).hex()
+    container.write(P("t2.kpf"), h2, body, caps)
+    with pytest.raises(GateError) as e:
+        opens(env, P("t2.kpf"))
+    assert e.value.gate == "header-signature"
+    # capsule signature is bound to the header: same capsule+sig under another copy_id is refused
+    h3 = dict(h, copy_id="ff" * 8); _resign(env, h3)
+    container.write(P("t3.kpf"), h3, body, caps)
+    with pytest.raises(GateError) as e:
+        opens(env, P("t3.kpf"))
+    assert e.value.gate == "capsule-signature"

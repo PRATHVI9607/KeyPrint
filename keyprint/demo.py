@@ -44,7 +44,7 @@ def main(work="demo_out", seconds=60, fraction=0.65):
     asha.add_contact("Ravi", "+91 98450 11111", ravi.card(), ravi.card()["code"])
     asha.add_contact("Meera", "+91 98450 22222", meera.card(), meera.card()["code"])
     try:
-        asha.add_contact("Mallory", "+91 90000 00000", ravi.card(), "000000")
+        asha.add_contact("Mallory", "+91 90000 00000", ravi.card(), "0000-0000-0000")
     except PermissionError as e:
         print("swapped key rejected:", e)
 

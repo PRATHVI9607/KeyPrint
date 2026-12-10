@@ -33,11 +33,24 @@ class Receiver:
         return {"pub": b64(pub), "code": crypto.short_code(pub), "attestation": self.ks.attest()}
 
     def pin_sender(self, sender_card, typed_code):
-        if sender_card["code"] != typed_code:
+        """Recompute the code from the card's keys; never trust the code field on the card."""
+        keys = unb64(sender_card["sign_pub"]) + unb64(sender_card["dh_pub"])
+        if not crypto.code_matches(crypto.short_code(keys), typed_code):
             raise PermissionError("sender code mismatch")
-        json.dump(sender_card, open(self.pins, "w"))
+        crypto.write_json(self.pins, sender_card)
 
     def open(self, kpf, live_face=None, live_ok=True, out_mp4=None, now=None):
+        """Run the gates. Any malformed input surfaces as GateError, never another exception.
+        The phone number is public, not a secret factor: it is only a binding label in the
+        capsule key (the device key is what actually gates the capsule)."""
+        try:
+            return self._open(kpf, live_face, live_ok, out_mp4, now)
+        except (GateError, PermissionError):
+            raise
+        except Exception as e:  # incl. RecursionError, MemoryError, struct/JSON/KeyError
+            raise GateError("parse", f"malformed file: {type(e).__name__}")
+
+    def _open(self, kpf, live_face=None, live_ok=True, out_mp4=None, now=None):
         steps = []
 
         def ok(name):
@@ -50,7 +63,7 @@ class Receiver:
         pin = json.load(open(self.pins))
         if header["sender_sign_pub"] != pin["sign_pub"] or header["sender_dh_pub"] != pin["dh_pub"]:
             raise GateError("sender", "file was not made by the pinned sender")
-        if not crypto.verify_sig(unb64(header["sender_sign_pub"]), container.canon(header), bytes.fromhex(header["sig"])):
+        if not crypto.verify_sig(unb64(header["sender_sign_pub"]), container.hdr_msg(header), bytes.fromhex(header["sig"])):
             raise GateError("header-signature", "header signature invalid")
         ok("header signature")
         vid = bytes.fromhex(header["video_id"])
@@ -61,7 +74,7 @@ class Receiver:
         if not mine:
             raise GateError("capsule", "no capsule for this device")
         _, sig, blob = mine[0]
-        if not crypto.verify_sig(unb64(header["sender_sign_pub"]), tag + blob, sig):
+        if not crypto.verify_sig(unb64(header["sender_sign_pub"]), container.cap_msg(header, tag, blob), sig):
             raise GateError("capsule-signature", "capsule not signed by the sender")
         ok("capsule found and signed")
         binding = hkdf(static, b"KP1/contact" + self.number.encode() + vid, 32)
@@ -72,6 +85,9 @@ class Receiver:
         ok("contact and hardware key")
         if (now or time.time()) > plain["not_after"]:
             raise GateError("expiry", "capsule expired")
+        # LIMIT (audit item 3): this face gate is software policy, so a patched receiver can skip it.
+        # It is only enforceable by gating the key itself on Android Keystore user-auth
+        # (setUserAuthenticationRequired + biometric); that cannot be done in Python.
         if plain["face_required"]:
             if live_face is None or not self.face.verify(live_face, live_ok):
                 raise GateError("face", "face check failed")
