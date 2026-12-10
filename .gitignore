@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+demo_state/
+demo_out/
+bench_out*/
+compare_out/
+ffmpeg/
+*.pyc
