@@ -7,3 +7,5 @@ bench_out*/
 compare_out/
 ffmpeg/
 *.pyc
+*.zip
+uv.lock.bak
