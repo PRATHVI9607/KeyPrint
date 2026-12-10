@@ -1,0 +1,25 @@
+flowchart TD
+  classDef a fill:#e8f1ff,stroke:#2b5cab,color:#111
+  classDef b fill:#fff4d6,stroke:#a67c00,color:#111
+  IN["Frames, 1 s segments"] --> SC["Score segments<br/>detail, motion, learned robustness"]
+  SC --> PICK["Pick dual set D, fraction p"]
+  PICK --> LOOP{"Segment i in D?"}
+  LOOP -->|"no"| X0["Encode once<br/>no mark"]
+  LOOP -->|"yes"| MK["Pattern from MS and i"]
+  MK --> VA["Variant 0: +alpha"]
+  MK --> VB["Variant 1: -alpha"]
+  VA --> E0["Encoder session 0"]
+  X0 --> E0
+  VB --> E1["Encoder session 1<br/>filler frames outside D"]
+  E0 --> GOP0["GOP list 0"]
+  E1 --> GOP1["GOP list 1, only D used"]
+  GOP0 --> SEAL["Seal each blob: AES-GCM, key K(i,v), AAD video id, i, v"]
+  GOP1 --> SEAL
+  SEAL --> MAN["Manifest: sizes, dual set"]
+  SEAL --> MRK["Merkle root over blobs"]
+  MAN --> BODY["Body = STREAM AEAD over manifest + blobs"]
+  MRK --> HDR["Header + ECDSA signature"]
+  BODY --> OUT[["Master KPF1 file<br/>both variants, never leaves the sender"]]
+  HDR --> OUT
+  class X0,VA,VB,E0,E1 a
+  class SEAL,BODY,HDR b

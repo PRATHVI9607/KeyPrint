@@ -1,0 +1,17 @@
+flowchart TD
+  L["Leaked clip"] --> AL["Align to reference<br/>thumbnail matching, frame offset"]
+  KPF["Own KPF1 file"] --> DEC["Decrypt both variants<br/>of every dual segment"]
+  MS[("MS")] --> DEC
+  MS --> PAT["Regenerate mark patterns"]
+  DEC --> REF["Reference = mean of variants 0 and 1"]
+  AL --> SCR["Per segment: correlate leaked minus reference<br/>with pattern"]
+  REF --> SCR
+  PAT --> SCR
+  SCR --> ERA{"Score magnitude large enough?"}
+  ERA -->|"no"| SKIP["Erasure, segment skipped"]
+  ERA -->|"yes"| BIT["Observed bit y(i): positive = variant 0"]
+  BIT --> ACC["Tardos symmetric score<br/>per recipient"]
+  LED[("Ledger: code words<br/>and biases")] --> ACC
+  ACC --> THR{"z above threshold<br/>for false accusation 1e-6 / users?"}
+  THR -->|"yes"| NAME["Name the recipient(s)"]
+  THR -->|"no"| NONE["Accuse nobody, report ranking"]

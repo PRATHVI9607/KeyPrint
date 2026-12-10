@@ -1,0 +1,27 @@
+flowchart TD
+  classDef train fill:#e8f1ff,stroke:#2b5cab,color:#111
+  classDef infer fill:#e9f7ec,stroke:#2e7d32,color:#111
+  subgraph T["Training pipeline (workstation, offline)"]
+    direction TB
+    DS["Video clips: DAVIS, Vimeo-90K, UCF101<br/>licences checked"] --> SEGM["Cut into 1 s segments"]
+    SEGM --> TEACH["Teacher: Video Seal embeds bits"]
+    SEGM --> ATT["Attack suite: H.264/H.265 CRF 23-36,<br/>resize, crop, brightness, noise, screen-grab"]
+    TEACH --> DIST["Distil a small student<br/>one bit per segment"]
+    ATT --> DIST
+    DIST --> EVAL1["Bit accuracy and PSNR per attack"]
+    EVAL1 --> LAB["Label each segment:<br/>bit accuracy after attacks"]
+    LAB --> SCHED["Train scheduler: features to predicted robustness"]
+    SCHED --> QUANT["Export INT8, LiteRT"]
+    DIST --> QUANT
+  end
+  subgraph I["Inference pipeline (phone, at capture)"]
+    direction TB
+    FR["Segment features, ~ms"] --> SM["Scheduler model"]
+    SM --> SEL["Choose dual segments"]
+    SEL --> EMB["Student embeds A or B"]
+    EMB --> ENC2["Hardware encoder"]
+  end
+  QUANT --> FR
+  QUANT --> EMB
+  class DS,SEGM,TEACH,ATT,DIST,EVAL1,LAB,SCHED,QUANT train
+  class FR,SM,SEL,EMB,ENC2 infer

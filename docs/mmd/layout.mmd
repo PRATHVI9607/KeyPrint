@@ -1,0 +1,7 @@
+flowchart LR
+  classDef clear fill:#fde8e8,stroke:#b42318,color:#111
+  classDef enc fill:#e9f7ec,stroke:#2e7d32,color:#111
+  A["magic KPF1"]:::clear --> B["Header JSON, signed<br/>video id, sender public keys,<br/>Merkle root, chunk size, body length"]:::clear
+  B --> C["Body: STREAM AEAD chunks<br/>manifest, then all segment blobs<br/>last chunk flagged"]:::enc
+  C --> D["Capsule table (one entry in a recipient file)<br/>tag 16 B, signature 64 B, blob"]:::clear
+  D --> E["Trailer: count, table offset, KPE1"]:::clear

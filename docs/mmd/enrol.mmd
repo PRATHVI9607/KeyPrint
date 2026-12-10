@@ -1,0 +1,14 @@
+sequenceDiagram
+  autonumber
+  participant R as Ravi phone
+  participant A as Asha phone
+  R->>R: create hardware key pair, enrol face locally
+  R->>A: public key and attestation, by QR or message
+  Note over R,A: both read the 6-digit short code aloud
+  A->>A: compare code, pin key and phone number, refuse on mismatch
+  A->>A: draw Tardos code word for Ravi
+  A->>A: export a recipient file: Ravi's variant of each segment, re-sealed under a new key
+  A->>A: build capsule with that key, sign it
+  A->>R: send the file by any channel
+  R->>R: run gates R1 to R6
+  Note over A: Later, Meera is added the same way with her own file.<br/>Ravi's file does not change.

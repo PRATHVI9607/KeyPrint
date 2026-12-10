@@ -1,0 +1,32 @@
+flowchart LR
+  classDef sender fill:#e8f1ff,stroke:#2b5cab,color:#111
+  classDef store fill:#fff4d6,stroke:#a67c00,color:#111
+  classDef recv fill:#e9f7ec,stroke:#2e7d32,color:#111
+  classDef gate fill:#fde8e8,stroke:#b42318,color:#111
+  subgraph S["Sender phone (this project)"]
+    direction TB
+    CAP["Camera frames"] --> PLC["M2 KP-Place<br/>choose dual segments"]
+    PLC --> MRK["M3 KP-Mark<br/>one-bit mark, variant A or B"]
+    MRK --> ENC["M1 Encoder<br/>closed 1 s GOPs"]
+    ENC --> SEG["M6 Seal each variant<br/>AES-128-GCM, master file"]
+    SEG --> CON["M6 Container sealer<br/>whole-file AEAD, Merkle root, signature"]
+    MS[("Master secret MS<br/>wrapped by Keystore")]
+    ID["M4 Identity<br/>contact + recipient hardware key"] --> CAPS["M5 Capsule builder<br/>one per recipient"]
+    MS --> SEG
+    MS --> CAPS
+    CAPS --> SHR["M7 Share manager<br/>export one file per recipient, keep ledger"]
+    CON --> SHR
+  end
+  SHR --> FILE[["KPF1 recipient file<br/>fully encrypted body"]]
+  FILE --> G1
+  subgraph R["Receiver phone (teammate)"]
+    direction TB
+    G1["R1 Header signature"] --> G2["R2 Find own capsule"] --> G3["R3 Contact + hardware key"] --> G4["R4 Face + liveness"] --> G5["R5 Decrypt + verify"] --> G6["R6 Play, FLAG_SECURE"]
+  end
+  LEAK(["Leaked copy"]) --> TR["M8 Tracer<br/>read marks, score recipients"]
+  MS --> TR
+  SHR -. "code words" .-> TR
+  class CAP,PLC,MRK,ENC,SEG,CON,ID,CAPS,SHR,TR sender
+  class MS,FILE store
+  class G1,G2,G3,G4,G5,G6 recv
+  class G3,G4 gate

@@ -1,0 +1,27 @@
+flowchart TD
+  classDef stop fill:#e9f7ec,stroke:#2e7d32,color:#111
+  classDef trace fill:#fff4d6,stroke:#a67c00,color:#111
+  classDef open fill:#fde8e8,stroke:#b42318,color:#111
+  GOAL(["Attacker wants a clean, shareable copy"])
+  GOAL --> P1["Get the file without being a recipient"]
+  GOAL --> P2["Be a recipient and copy the video"]
+  GOAL --> P3["Attack the keys or the app"]
+  P1 --> C1["Whole file is AEAD encrypted;<br/>no capsule for this device"]:::stop
+  P1 --> C2["Steal a recipient phone"]
+  C2 --> C2a["Hardware key + phone number + face needed"]:::stop
+  P2 --> D1["Screenshot or screen record"]
+  D1 --> D1a["FLAG_SECURE blocks it on device"]:::stop
+  P2 --> D2["Film the screen with another camera"]
+  D2 --> D2a["Mark may survive: trace by A/B pattern<br/>(not yet measured)"]:::trace
+  P2 --> D3["Hook the decoder, dump frames"]
+  D3 --> D3a["Needs rooted phone: copy is traceable,<br/>not prevented"]:::trace
+  P2 --> D4["Two recipients average their copies"]
+  D4 --> D4a["Tardos code, c = 2 tested; larger groups<br/>need more segments"]:::trace
+  P2 --> D5["Strip or overwrite the mark"]
+  D5 --> D5a["Classical mark broken by strong subtraction<br/>in toy test: OPEN until learned mark"]:::open
+  P3 --> E1["Swap key at enrolment"]
+  E1 --> E1a["6-digit short code compared aloud"]:::stop
+  P3 --> E2["Tamper, truncate, reorder, downgrade"]
+  E2 --> E2a["STREAM AEAD + signed header + Merkle root"]:::stop
+  P3 --> E3["Compromise the sender phone"]
+  E3 --> E3a["MS exposed: everything for that video lost"]:::open

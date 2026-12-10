@@ -1,0 +1,20 @@
+gantt
+  title Build plan (relative weeks; adjust to the real calendar)
+  dateFormat  YYYY-MM-DD
+  axisFormat  %b %d
+  section Done in this repo
+  Linux reference, tests, benchmark   :done, p1, 2026-12-07, 4d
+  section Learned components
+  Datasets, attack suite, baselines   :p2, 2026-12-14, 10d
+  KP-Mark student (distil Video Seal) :p3, after p2, 14d
+  KP-Place scheduler training         :p4, after p2, 10d
+  section Android sender
+  Capture, MediaCodec closed GOP      :p5, 2026-12-21, 10d
+  fMP4 writer, Keystore keys          :p6, after p5, 10d
+  Capsule + container port            :p7, after p6, 10d
+  section Integration
+  Cross-language test vectors         :p8, after p7, 5d
+  Receiver integration, face gate     :p9, after p8, 10d
+  section Hardening
+  Pen-test checklist, 3-phone timing  :p10, after p9, 10d
+  Report, demo, mentor review         :p11, after p10, 7d

@@ -1,0 +1,229 @@
+{
+ "clip_seconds": 60,
+ "machine": "2-core Linux, software x264 veryfast, CRF 23",
+ "schemes": {
+  "S1 one key over whole file": {
+   "sender_s": 3.3,
+   "bytes": 3117928,
+   "x_size": 1.0,
+   "add_recipient_s": 0.0,
+   "add_recipient_bytes": 0,
+   "metadata_visible": false,
+   "traceable": "no"
+  },
+  "S2 CENC-style (payload only)": {
+   "sender_s": 3.3,
+   "bytes": 3117153,
+   "x_size": 1.0,
+   "add_recipient_s": 0.0,
+   "add_recipient_bytes": 0,
+   "metadata_visible": true,
+   "leaked_by_ffprobe": "h264,640,360,60.000000",
+   "traceable": "no"
+  },
+  "S3 re-encode per recipient": {
+   "sender_s_per_recipient": 4.1,
+   "bytes_per_recipient": 4311848,
+   "x_size_per_recipient": 1.39,
+   "add_recipient_s": 4.1,
+   "add_recipient_bytes": 4311848,
+   "metadata_visible": "depends on wrapper",
+   "traceable": "yes (needs a full encode for every recipient)"
+  },
+  "KeyPrint light 40%": {
+   "sender_s": 7.5,
+   "master_bytes": 5596905,
+   "x_size_master": 1.8,
+   "recipient_file_bytes": 3691989,
+   "x_size_recipient": 1.18,
+   "x_encode_time": 2.26,
+   "dual_segments": 24,
+   "add_recipient_s": 0.014,
+   "metadata_visible": false,
+   "psnr_recipient_db": 43.14,
+   "psnr_plain_encode_db": 44.65,
+   "traceable": "yes",
+   "tracing": {
+    "crf30": {
+     "accused_correctly": "0/4",
+     "ranked_first": "4/4",
+     "wrong_accusations": 0,
+     "z_of_true_leaker": [
+      4.9,
+      4.9,
+      4.9,
+      4.9
+     ]
+    },
+    "half": {
+     "accused_correctly": "0/4",
+     "ranked_first": "4/4",
+     "wrong_accusations": 0,
+     "z_of_true_leaker": [
+      4.9,
+      4.9,
+      4.9,
+      4.9
+     ]
+    },
+    "tone": {
+     "accused_correctly": "0/4",
+     "ranked_first": "4/4",
+     "wrong_accusations": 0,
+     "z_of_true_leaker": [
+      4.8,
+      4.8,
+      4.8,
+      4.6
+     ]
+    },
+    "leaker_not_on_list": {
+     "accused": [],
+     "best_innocent_z": 2.04,
+     "threshold": 5.13
+    },
+    "collusion_2": {
+     "top2_correct": "4/4",
+     "formally_accused": [
+      [],
+      [],
+      [],
+      []
+     ]
+    }
+   }
+  },
+  "KeyPrint balanced 65%": {
+   "sender_s": 8.6,
+   "master_bytes": 7028822,
+   "x_size_master": 2.25,
+   "recipient_file_bytes": 4023431,
+   "x_size_recipient": 1.29,
+   "x_encode_time": 2.59,
+   "dual_segments": 39,
+   "add_recipient_s": 0.016,
+   "metadata_visible": false,
+   "psnr_recipient_db": 42.39,
+   "psnr_plain_encode_db": 44.65,
+   "traceable": "yes",
+   "tracing": {
+    "crf30": {
+     "accused_correctly": "4/4",
+     "ranked_first": "4/4",
+     "wrong_accusations": 0,
+     "z_of_true_leaker": [
+      6.2,
+      6.2,
+      6.2,
+      6.2
+     ]
+    },
+    "half": {
+     "accused_correctly": "4/4",
+     "ranked_first": "4/4",
+     "wrong_accusations": 0,
+     "z_of_true_leaker": [
+      6.2,
+      6.2,
+      6.2,
+      6.2
+     ]
+    },
+    "tone": {
+     "accused_correctly": "4/4",
+     "ranked_first": "4/4",
+     "wrong_accusations": 0,
+     "z_of_true_leaker": [
+      5.8,
+      5.8,
+      6.2,
+      5.7
+     ]
+    },
+    "leaker_not_on_list": {
+     "accused": [],
+     "best_innocent_z": 1.12,
+     "threshold": 5.13
+    },
+    "collusion_2": {
+     "top2_correct": "2/4",
+     "formally_accused": [
+      [],
+      [],
+      [],
+      []
+     ]
+    }
+   }
+  },
+  "KeyPrint strict 100% (AACS-style)": {
+   "sender_s": 9.6,
+   "master_bytes": 8648050,
+   "x_size_master": 2.77,
+   "recipient_file_bytes": 4326811,
+   "x_size_recipient": 1.39,
+   "x_encode_time": 2.89,
+   "dual_segments": 60,
+   "add_recipient_s": 0.016,
+   "metadata_visible": false,
+   "psnr_recipient_db": 41.58,
+   "psnr_plain_encode_db": 44.65,
+   "traceable": "yes",
+   "tracing": {
+    "crf30": {
+     "accused_correctly": "4/4",
+     "ranked_first": "4/4",
+     "wrong_accusations": 0,
+     "z_of_true_leaker": [
+      7.7,
+      7.7,
+      7.7,
+      7.7
+     ]
+    },
+    "half": {
+     "accused_correctly": "4/4",
+     "ranked_first": "4/4",
+     "wrong_accusations": 0,
+     "z_of_true_leaker": [
+      7.7,
+      7.7,
+      7.7,
+      7.7
+     ]
+    },
+    "tone": {
+     "accused_correctly": "4/4",
+     "ranked_first": "4/4",
+     "wrong_accusations": 0,
+     "z_of_true_leaker": [
+      7.4,
+      7.5,
+      7.6,
+      7.2
+     ]
+    },
+    "leaker_not_on_list": {
+     "accused": [],
+     "best_innocent_z": 0.77,
+     "threshold": 5.13
+    },
+    "collusion_2": {
+     "top2_correct": "4/4",
+     "formally_accused": [
+      [],
+      [],
+      [
+       "u4",
+       "u6"
+      ],
+      [
+       "u1",
+       "u7"
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

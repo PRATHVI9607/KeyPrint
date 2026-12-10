@@ -1,0 +1,174 @@
+{
+ "rows": {
+  "An outsider can read codec, size, duration": {
+   "S0": {
+    "good": false,
+    "text": "ffprobe shows: h264,640,360 | 60.000000"
+   },
+   "S1": {
+    "good": true,
+    "text": "ffprobe: nothing readable"
+   },
+   "S2": {
+    "good": false,
+    "text": "ffprobe shows: h264,640,360 | 60.000000"
+   },
+   "S3": {
+    "good": true,
+    "text": "ffprobe: nothing readable"
+   },
+   "KP": {
+    "good": true,
+    "text": "ffprobe: nothing readable"
+   }
+  },
+  "A forwarded copy plays for someone else": {
+   "S0": {
+    "good": false,
+    "text": "plays anywhere (1800 frames)"
+   },
+   "S1": {
+    "good": false,
+    "text": "key travels with it: plays (1800 frames)"
+   },
+   "S2": {
+    "good": false,
+    "text": "key travels with it: plays (1800 frames)"
+   },
+   "S3": {
+    "good": false,
+    "text": "key travels with it: plays (1800 frames)"
+   },
+   "KP": {
+    "good": true,
+    "text": "refused: [capsule] no capsule for this device"
+   }
+  },
+  "Someone else on the recipient's unlocked phone": {
+   "S0": {
+    "good": false,
+    "text": "no identity check: plays"
+   },
+   "S1": {
+    "good": false,
+    "text": "no identity check: plays"
+   },
+   "S2": {
+    "good": false,
+    "text": "no identity check: plays"
+   },
+   "S3": {
+    "good": false,
+    "text": "no identity check: plays"
+   },
+   "KP": {
+    "good": true,
+    "text": "refused: [face] face check failed"
+   }
+  },
+  "A tampered file is refused before playing": {
+   "S0": {
+    "good": false,
+    "text": "not detected: player decodes 1800 frames of altered video"
+   },
+   "S1": {
+    "good": true,
+    "text": "detected: authentication failed, nothing played"
+   },
+   "S3": {
+    "good": true,
+    "text": "detected: authentication failed, nothing played"
+   },
+   "S2": {
+    "good": false,
+    "text": "not detected: decrypts to altered video (1 byte changed, 1800 frames play)"
+   },
+   "KP": {
+    "good": true,
+    "text": "detected: [container] container failed authentication (tampered or truncated)"
+   }
+  },
+  "Leaker named after re-encoding (CRF 30)": {
+   "S0": {
+    "good": false,
+    "text": "no per-recipient mark: nothing to trace"
+   },
+   "S1": {
+    "good": false,
+    "text": "no per-recipient mark: nothing to trace"
+   },
+   "S2": {
+    "good": false,
+    "text": "no per-recipient mark: nothing to trace"
+   },
+   "S3": {
+    "good": true,
+    "text": "named ['P3'] (true leaker P3, z=7.75, threshold 5.16)"
+   },
+   "KP": {
+    "good": true,
+    "text": "named ['P3'] (true leaker P3, z=6.24, threshold 5.16)"
+   }
+  }
+ },
+ "cost": {
+  "S0": {
+   "sender_s": 3.9,
+   "file_mb": 3.0,
+   "add_recipient_s": 0.0,
+   "storage_mb": 3.0,
+   "server": "no",
+   "x_plain_size": 1.0
+  },
+  "S1": {
+   "sender_s": 3.9,
+   "file_mb": 3.0,
+   "add_recipient_s": 0.0,
+   "storage_mb": 3.0,
+   "server": "no (key sent separately)",
+   "x_plain_size": 1.0
+  },
+  "S2": {
+   "sender_s": 3.9,
+   "file_mb": 3.0,
+   "add_recipient_s": 0.0,
+   "storage_mb": 3.0,
+   "server": "yes in practice (licence server)",
+   "x_plain_size": 1.0
+  },
+  "S3": {
+   "sender_s": 6.7,
+   "file_mb": 4.34,
+   "add_recipient_s": 6.7,
+   "storage_mb": 3.0,
+   "server": "yes in practice (encode per viewer)",
+   "x_plain_size": 1.45
+  },
+  "KP": {
+   "sender_s": 12.2,
+   "file_mb": 4.07,
+   "add_recipient_s": 0.023,
+   "storage_mb": 7.12,
+   "server": "no",
+   "x_plain_size": 1.36
+  }
+ },
+ "segments": 60,
+ "dual": 39,
+ "recipients": 8,
+ "trace": {
+  "S3": {
+   "accused": [
+    "P3"
+   ],
+   "threshold_z": 5.15770131219888
+  },
+  "KP": {
+   "accused": [
+    "P3"
+   ],
+   "threshold_z": 5.15770131219888
+  }
+ },
+ "plain_encode_s": 3.9
+}

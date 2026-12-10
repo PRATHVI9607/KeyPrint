@@ -1,0 +1,17 @@
+flowchart TD
+  classDef ok fill:#e9f7ec,stroke:#2e7d32,color:#111
+  classDef bad fill:#fde8e8,stroke:#b42318,color:#111
+  S0["Open file"] --> R1{"R1 Header signature valid<br/>and sender pinned?"}
+  R1 -->|"no"| F1["Refuse"]:::bad
+  R1 -->|"yes"| R2{"R2 Capsule with my lookup tag<br/>and sender signature?"}
+  R2 -->|"no"| F2["Refuse: not shared with this device"]:::bad
+  R2 -->|"yes"| R3{"R3 Capsule opens?<br/>hardware key + phone number"}
+  R3 -->|"no"| F3["Refuse"]:::bad
+  R3 -->|"yes"| R3b{"Not expired?"}
+  R3b -->|"no"| F3b["Refuse"]:::bad
+  R3b -->|"yes"| R4{"R4 Face match and liveness<br/>on first frame?"}
+  R4 -->|"no"| F4["Refuse, count attempt"]:::bad
+  R4 -->|"yes"| R5{"R5 Container AEAD ok?<br/>Merkle root equals signed root?"}
+  R5 -->|"no"| F5["Refuse: tampered or truncated"]:::bad
+  R5 -->|"yes"| R5b["Decrypt own variant of every segment"]
+  R5b --> R6["R6 Play with FLAG_SECURE<br/>keys kept in memory only"]:::ok

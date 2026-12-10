@@ -1,0 +1,26 @@
+flowchart TD
+  classDef secret fill:#fff4d6,stroke:#a67c00,color:#111
+  classDef derived fill:#e8f1ff,stroke:#2b5cab,color:#111
+  classDef hw fill:#fde8e8,stroke:#b42318,color:#111
+  MS["MS: 256-bit random per video<br/>stored wrapped by Keystore"]:::secret
+  MS -->|"HKDF KP1/container"| CK["Master container key"]:::derived
+  MS -->|"HKDF KP1/k, video, i, v"| SK["Segment keys K(i,v)"]:::derived
+  MS -->|"HKDF KP1/wm, video, i"| WS["Mark seed for segment i"]:::derived
+  CK --> MBODY["Master body (STREAM AEAD)"]:::secret
+  SK --> MBLOBS["Master blobs: both variants"]:::secret
+  MBLOBS -->|"export: open the recipient's variant"| EXP["Per-recipient export"]:::derived
+  RK["Fresh random key CK_r per export"]:::secret
+  RK -->|"HKDF KP1/seg, video, i"| RSK["Recipient segment keys"]:::derived
+  RSK --> EXP
+  RK --> RBODY["Recipient body (STREAM AEAD)"]:::secret
+  SDH["Sender DH key (hardware)"]:::hw
+  RPUB["Recipient public key (hardware)"]:::hw
+  SDH -->|"static ECDH"| ST["Static secret"]:::derived
+  RPUB --> ST
+  ST -->|"HKDF KP1/tag"| TAG["Lookup tag, 16 bytes"]:::derived
+  ST -->|"HKDF KP1/contact + phone number"| BND["Contact binding"]:::derived
+  EPH["Ephemeral key"] -->|"ECDH with recipient key"| SH["Shared secret"]:::derived
+  SH --> WK["Capsule wrap key"]:::derived
+  BND --> WK
+  WK --> CAPS["Capsule carries CK_r, face flag, expiry"]:::secret
+  RK --> CAPS
