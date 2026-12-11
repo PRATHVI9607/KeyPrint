@@ -86,12 +86,12 @@ Each step lists **Do** (the exact clicks), **You should see** (what appeared in 
 
 ### Step 1 · Protect (1 min)
 
-**Do:** **1 · Protect** → pick *Built-in 60 s test clip* (or *Upload my own video*) → keep the slider at **0.65** →
+**Do:** **1 · Protect** → pick *Built-in 60 s test clip* (or *Upload my own video*) → keep the slider at **1.0** →
 **Protect video**. It takes about 10 to 15 s.
 
 **You should see:**
-- 60 segments, about **39 dual (A/B)** segments
-- Master about **7 MB**, against an original of about 3 MB
+- 120 half-second segments, all **dual (A/B)** at slider 1.0
+- Master about **8.7 MB**, against an original of about 3 MB (protect takes about 6 to 10 s)
 - A segment strip: grey = single, orange = stored as A and B
 - Left: `ffprobe` reads codec, size and duration of the original. Right: **nothing readable** from the protected file
 - Only a signed header in clear (keys, Merkle root, lengths), then random-looking bytes
@@ -124,7 +124,7 @@ Each step lists **Do** (the exact clicks), **You should see** (what appeared in 
 **Do:** **3 · Share** → choose **Ravi** → **Export file for Ravi** → choose **Meera** → **Export file for Meera**.
 
 **You should see:**
-- Each file about **4 MB** (about 1.3× a plain encode), made in about **0.02 s**
+- Each file about **4.3 MB** (about 1.45× a plain encode), made in about **0.03 s**
 - A capsule of a few hundred bytes
 - Two coloured strips (blue = A, orange = B) that are **different** for Ravi and Meera
 
@@ -178,7 +178,7 @@ Each step lists **Do** (the exact clicks), **You should see** (what appeared in 
 It takes about 10 to 20 s.
 
 **You should see:** **Accused: Ravi**, and actually leaked by Ravi. In the bar chart, Ravi is about
-just above the dashed threshold line (in our run z = 4.36 against 4.27; protect with the slider at 0.8 or higher for a clear margin), and Meera is around 0.
+about **z = 9**, well above the dashed threshold line (about 5.0), and Meera is around 0.
 
 **Say:**
 > "Ravi plays his copy, re-encodes it and posts it. The sender reads the hidden mark in each doubled segment and
@@ -203,7 +203,7 @@ just above the dashed threshold line (in our run z = 4.36 against 4.27; protect 
 | Tampered file refused | ❌ | ✅ | ❌ | ✅ | ✅ |
 | Leaker named after re-encode | ❌ | ❌ | ❌ | ✅ | ✅ |
 | **Protections held** | 0/5 | 2/5 | 0/5 | 3/5 | **5/5** |
-| Time to add one recipient | 0 s | 0 s | 0 s | ~6.7 s (full encode) | **~0.02 s** |
+| Time to add one recipient | 0 s | 0 s | 0 s | ~8.9 s (full encode) | **~0.03 s** |
 
 **Say:**
 > "Same clip, same attacks, all run live. A plain MP4, a password-protected file and CENC-style DRM can't stop a
@@ -211,8 +211,8 @@ just above the dashed threshold line (in our run z = 4.36 against 4.27; protect 
 > trace, but it costs a full encode for every recipient, and in practice a server. KeyPrint holds all five, adds a
 > recipient in hundredths of a second, and needs no server."
 
-**Be fair about costs:** KeyPrint files are about 1.36× plain size, the master on the sender's phone is about
-2.4×, and the per-person re-encode scores higher when tracing because every segment carries a mark.
+**Be fair about costs:** KeyPrint files are about 1.45× plain size, protecting is about 4× a plain encode, the master plus one
+export is about 3.9× plain storage, and the per-person re-encode scores higher when tracing because every segment carries a mark.
 
 ### Step 8 · Correctness (30 s)
 
@@ -251,7 +251,7 @@ it's the first thing to test on real phones.
 
 **Why not just re-encode a marked copy for each person?**
 It works, as the comparison shows, but every recipient costs a full encode, and in practice a server. KeyPrint
-encodes once and adds a person in about 0.02 s.
+encodes once and adds a person in about 0.03 s.
 
 **What if someone screen-records?**
 On Android, FLAG_SECURE blocks on-device recording. Filming with another camera can't be blocked, so the mark is
@@ -280,7 +280,7 @@ about 190 to 300 (PRD table 11.3). With short clips we can report a ranking, not
 | "face models missing" | The two `.onnx` files must be in `models/` (they're in the repo) |
 | "no face found" | Face the camera with better light. Only one face in frame |
 | Open fails at gate 4 for the right person | Retake both pictures: one straight, one with the head **clearly** turned |
-| Trace accuses nobody for a single leaker | Protect again with the slider at **0.8 to 1.0** (more marked segments) |
+| Trace accuses nobody for a single leaker | Keep the slider at **1.0** and use a clip of at least 20 s |
 | Compare run fails or is slow | The saved result from rehearsal is shown automatically |
 | Anything stuck | **Overview → Reset demo**, then start again at Protect |
 
@@ -297,3 +297,6 @@ about 190 to 300 (PRD table 11.3). With short clips we can report a ranking, not
 | `tests/` | 51 tests |
 | `docs/PRD.md` | Product requirements document |
 | `results/compare_live.json` | Last saved comparison result |
+| `docs/RESULTS.md` | All measured results and the verdict per claim |
+| `EXPLANATION.md` | How it works and what to say |
+| `demo_assets/` | Ready-made demo videos (local only, not in git) |

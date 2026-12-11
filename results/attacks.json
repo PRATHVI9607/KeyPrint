@@ -1,276 +1,300 @@
 {
  "config": {
-  "seeds": 5,
-  "seconds": 20,
+  "seeds": 3,
+  "seconds": 60,
   "recipients": 5,
   "false_accuse": 1e-06,
-  "alpha": 1.5,
-  "cutoff": 0.5,
+  "alpha": 1.7,
+  "bias": "nuida",
   "clip": "synth_clip"
  },
  "summary": {
   "reencode_crf23": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 44.104714965820314,
+   "psnr_db": 44.46627934773763,
    "errors": 0
   },
   "reencode_crf30": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 38.62269287109375,
+   "psnr_db": 39.118841807047524,
    "errors": 0
   },
   "reencode_crf35": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 35.03426055908203,
+   "psnr_db": 35.701473236083984,
    "errors": 0
   },
   "reencode_crf40": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 31.34075813293457,
+   "psnr_db": 32.13258616129557,
    "errors": 0
   },
   "downscale50_upscale": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 40.92060012817383,
+   "psnr_db": 40.76357396443685,
    "errors": 0
   },
   "crop10_resize": {
-   "trials": 5,
-   "top1_rate": 0.8,
-   "accused_rate": 0.0,
+   "trials": 3,
+   "top1_rate": 1.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 1.7411891156347827,
-   "ber": 0.28941176470588237,
-   "erased": 0.16,
-   "psnr_db": 18.486653137207032,
+   "mean_z": 8.98399874844254,
+   "ber": 0.0,
+   "erased": 0.0,
+   "psnr_db": 17.97383753458659,
    "errors": 0
   },
   "crop20_resize": {
-   "trials": 5,
-   "top1_rate": 0.4,
-   "accused_rate": 0.0,
+   "trials": 3,
+   "top1_rate": 1.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 0.45933036855173925,
-   "ber": 0.441281512605042,
-   "erased": 0.16999999999999998,
-   "psnr_db": 16.244160842895507,
+   "mean_z": 8.98399874844254,
+   "ber": 0.0,
+   "erased": 0.0,
+   "psnr_db": 15.642800013224283,
    "errors": 0
   },
   "noise_sigma5": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 37.85468368530273,
+   "psnr_db": 36.88314946492513,
    "errors": 0
   },
   "noise_sigma10": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 29.4723331451416,
+   "psnr_db": 29.321645100911457,
    "errors": 0
   },
   "gaussian_blur_s2": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 33.553252410888675,
+   "psnr_db": 33.16924285888672,
    "errors": 0
   },
   "brightness_contrast": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 17.27659454345703,
+   "psnr_db": 17.27124277750651,
    "errors": 0
   },
   "fps_30_to_24": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.964629899943294,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 31.00661697387695,
+   "psnr_db": 44.62367630004883,
    "errors": 0
   },
   "frame_drop10": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 1.910325754262859,
-   "ber": 0.25285552682611506,
-   "erased": 0.25,
-   "psnr_db": 13.664512443542481,
+   "mean_z": 8.978150678108639,
+   "ber": 0.0,
+   "erased": 0.0,
+   "psnr_db": 12.68474260965983,
    "errors": 0
   },
   "collusion2_avg": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 0.6666666666666666,
+   "colluders_caught": 0.3333333333333333,
    "false_accusations": 0,
-   "mean_z": 3.4116622426331817,
+   "mean_z": 5.244394972889093,
    "ber": 0.0,
-   "erased": 0.31,
-   "psnr_db": 43.403570556640624,
+   "erased": 0.0,
+   "psnr_db": 43.388067881266274,
    "errors": 0
   },
   "collusion2_min": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
    "accused_rate": 0.0,
+   "colluders_caught": 0.0,
    "false_accusations": 0,
-   "mean_z": 3.553089223223,
+   "mean_z": 4.552405841871888,
    "ber": 0.0,
-   "erased": 0.33,
-   "psnr_db": 42.61364669799805,
+   "erased": 0.0,
+   "psnr_db": 42.21623992919922,
    "errors": 0
   },
   "collusion2_max": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 0.3333333333333333,
+   "colluders_caught": 0.16666666666666666,
    "false_accusations": 0,
-   "mean_z": 3.5829793559758008,
+   "mean_z": 4.824930049399149,
    "ber": 0.0,
-   "erased": 0.32,
-   "psnr_db": 42.4960319519043,
+   "erased": 0.0,
+   "psnr_db": 42.08939870198568,
    "errors": 0
   },
   "collusion2_interleave": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
    "accused_rate": 0.0,
+   "colluders_caught": 0.0,
    "false_accusations": 0,
-   "mean_z": 3.8060894336330975,
+   "mean_z": 4.362592546691258,
    "ber": 0.0,
-   "erased": 0.27,
-   "psnr_db": 42.79614334106445,
+   "erased": 0.0,
+   "psnr_db": 44.03862635294596,
    "errors": 0
   },
   "collusion3_avg": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 0.3333333333333333,
+   "colluders_caught": 0.1111111111111111,
    "false_accusations": 0,
-   "mean_z": 3.3988233257996803,
+   "mean_z": 3.9658970014377037,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 42.769795989990236,
+   "psnr_db": 42.92655690511068,
    "errors": 0
   },
   "collusion3_min": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
    "accused_rate": 0.0,
+   "colluders_caught": 0.0,
    "false_accusations": 0,
-   "mean_z": 2.5057588124387165,
+   "mean_z": 3.339427545761303,
    "ber": 0.0,
-   "erased": 0.16999999999999998,
-   "psnr_db": 41.478590393066405,
+   "erased": 0.0,
+   "psnr_db": 41.13800938924154,
    "errors": 0
   },
   "collusion3_max": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
    "accused_rate": 0.0,
+   "colluders_caught": 0.0,
    "false_accusations": 0,
-   "mean_z": 2.740707465959557,
+   "mean_z": 3.064466572173835,
    "ber": 0.0,
-   "erased": 0.25,
-   "psnr_db": 41.310488891601565,
+   "erased": 0.0,
+   "psnr_db": 40.98494974772135,
    "errors": 0
   },
   "collusion3_interleave": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 0.3333333333333333,
+   "colluders_caught": 0.1111111111111111,
    "false_accusations": 0,
-   "mean_z": 3.3988233257996803,
+   "mean_z": 3.9658970014377037,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 42.068730163574216,
+   "psnr_db": 41.561222076416016,
    "errors": 0
   },
   "collusion3_majority": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 0.3333333333333333,
+   "colluders_caught": 0.1111111111111111,
    "false_accusations": 0,
-   "mean_z": 3.3988233257996803,
+   "mean_z": 3.9658970014377037,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 42.61064987182617,
+   "psnr_db": 42.519143422444664,
    "errors": 0
   },
   "removal_estimate_subtract": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 38.75013732910156,
+   "psnr_db": 36.31670888264974,
    "errors": 0
   },
   "removal_nlm_denoise": {
-   "trials": 5,
+   "trials": 3,
    "top1_rate": 1.0,
-   "accused_rate": 0.0,
+   "accused_rate": 1.0,
+   "colluders_caught": 1.0,
    "false_accusations": 0,
-   "mean_z": 4.47213595499958,
+   "mean_z": 8.98399874844254,
    "ber": 0.0,
    "erased": 0.0,
-   "psnr_db": 34.91636505126953,
+   "psnr_db": 34.8696034749349,
    "errors": 0
   }
  },
@@ -282,14 +306,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 44.13507843017578
+    "thr": 5.136533684518994,
+    "psnr": 44.41869354248047
    },
    {
     "seed": 1,
@@ -297,14 +322,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 44.1234130859375
+    "thr": 5.204668690074225,
+    "psnr": 44.54360580444336
    },
    {
     "seed": 2,
@@ -312,44 +338,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 44.08409118652344
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 44.096405029296875
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 44.08458709716797
+    "thr": 5.049259289073949,
+    "psnr": 44.43653869628906
    }
   ],
   "reencode_crf30": [
@@ -359,14 +356,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 38.63717269897461
+    "thr": 5.136533684518994,
+    "psnr": 39.079978942871094
    },
    {
     "seed": 1,
@@ -374,14 +372,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 38.629981994628906
+    "thr": 5.204668690074225,
+    "psnr": 39.18330764770508
    },
    {
     "seed": 2,
@@ -389,44 +388,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 38.6164436340332
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 38.62975311279297
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 38.60011291503906
+    "thr": 5.049259289073949,
+    "psnr": 39.093238830566406
    }
   ],
   "reencode_crf35": [
@@ -436,14 +406,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 35.03435516357422
+    "thr": 5.136533684518994,
+    "psnr": 35.67361831665039
    },
    {
     "seed": 1,
@@ -451,14 +422,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 35.05376052856445
+    "thr": 5.204668690074225,
+    "psnr": 35.748779296875
    },
    {
     "seed": 2,
@@ -466,44 +438,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 35.02254104614258
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 35.03799057006836
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 35.02265548706055
+    "thr": 5.049259289073949,
+    "psnr": 35.68202209472656
    }
   ],
   "reencode_crf40": [
@@ -513,14 +456,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 31.339902877807617
+    "thr": 5.136533684518994,
+    "psnr": 32.08422088623047
    },
    {
     "seed": 1,
@@ -528,14 +472,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 31.34825897216797
+    "thr": 5.204668690074225,
+    "psnr": 32.172203063964844
    },
    {
     "seed": 2,
@@ -543,44 +488,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 31.344316482543945
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 31.3448486328125
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 31.32646369934082
+    "thr": 5.049259289073949,
+    "psnr": 32.141334533691406
    }
   ],
   "downscale50_upscale": [
@@ -590,14 +506,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 40.919227600097656
+    "thr": 5.136533684518994,
+    "psnr": 40.7614860534668
    },
    {
     "seed": 1,
@@ -605,14 +522,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 40.91704559326172
+    "thr": 5.204668690074225,
+    "psnr": 40.76536560058594
    },
    {
     "seed": 2,
@@ -620,44 +538,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 40.921329498291016
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 40.92710876464844
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 40.91828918457031
+    "thr": 5.049259289073949,
+    "psnr": 40.76387023925781
    }
   ],
   "crop10_resize": [
@@ -667,14 +556,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 1.4142135623730951,
-    "ber": 0.3333333333333333,
+    "z": 9.02703745716659,
+    "ber": 0.0,
     "shift": 0,
-    "erased": 0.09999999999999998,
-    "thr": 5.068957749717791,
-    "psnr": 18.486230850219727
+    "erased": 0.0,
+    "thr": 5.136533684518994,
+    "psnr": 17.97353172302246
    },
    {
     "seed": 1,
@@ -682,14 +572,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 1.697749375254331,
-    "ber": 0.29411764705882354,
+    "z": 9.672618088027361,
+    "ber": 0.0,
     "shift": 0,
-    "erased": 0.15000000000000002,
-    "thr": 5.068957749717791,
-    "psnr": 18.48577308654785
+    "erased": 0.0,
+    "thr": 5.204668690074225,
+    "psnr": 17.975486755371094
    },
    {
     "seed": 2,
@@ -697,44 +588,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 2.182820625326997,
-    "ber": 0.23529411764705882,
+    "z": 8.252340700133667,
+    "ber": 0.0,
     "shift": 0,
-    "erased": 0.15000000000000002,
-    "thr": 5.068957749717791,
-    "psnr": 18.48750114440918
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 3.1529631254723287,
-    "ber": 0.11764705882352941,
-    "shift": 0,
-    "erased": 0.15000000000000002,
-    "thr": 5.068957749717791,
-    "psnr": 18.488962173461914
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": false,
-    "accused": false,
-    "false": 0,
-    "z": 0.2581988897471611,
-    "ber": 0.4666666666666667,
-    "shift": 0,
-    "erased": 0.25,
-    "thr": 5.068957749717791,
-    "psnr": 18.484798431396484
+    "erased": 0.0,
+    "thr": 5.049259289073949,
+    "psnr": 17.97249412536621
    }
   ],
   "crop20_resize": [
@@ -744,29 +606,31 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 0.5,
-    "ber": 0.4375,
+    "z": 9.02703745716659,
+    "ber": 0.0,
     "shift": 0,
-    "erased": 0.19999999999999996,
-    "thr": 5.068957749717791,
-    "psnr": 16.243078231811523
+    "erased": 0.0,
+    "thr": 5.136533684518994,
+    "psnr": 15.640447616577148
    },
    {
     "seed": 1,
     "culprits": [
      "user1"
     ],
-    "top1": false,
-    "accused": false,
+    "top1": true,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 0.7276068751089989,
-    "ber": 0.4117647058823529,
+    "z": 9.672618088027361,
+    "ber": 0.0,
     "shift": 0,
-    "erased": 0.15000000000000002,
-    "thr": 5.068957749717791,
-    "psnr": 16.242809295654297
+    "erased": 0.0,
+    "thr": 5.204668690074225,
+    "psnr": 15.64598560333252
    },
    {
     "seed": 2,
@@ -774,44 +638,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 1.0690449676496976,
-    "ber": 0.35714285714285715,
+    "z": 8.252340700133667,
+    "ber": 0.0,
     "shift": 0,
-    "erased": 0.30000000000000004,
-    "thr": 5.068957749717791,
-    "psnr": 16.24492835998535
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": false,
-    "accused": false,
-    "false": 0,
-    "z": 0.9428090415820635,
-    "ber": 0.3888888888888889,
-    "shift": 0,
-    "erased": 0.09999999999999998,
-    "thr": 5.068957749717791,
-    "psnr": 16.24609375
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": false,
-    "accused": false,
-    "false": 0,
-    "z": -0.9428090415820635,
-    "ber": 0.6111111111111112,
-    "shift": 0,
-    "erased": 0.09999999999999998,
-    "thr": 5.068957749717791,
-    "psnr": 16.243894577026367
+    "erased": 0.0,
+    "thr": 5.049259289073949,
+    "psnr": 15.641966819763184
    }
   ],
   "noise_sigma5": [
@@ -821,14 +656,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 37.850948333740234
+    "thr": 5.136533684518994,
+    "psnr": 36.88637924194336
    },
    {
     "seed": 1,
@@ -836,14 +672,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 37.847206115722656
+    "thr": 5.204668690074225,
+    "psnr": 36.887542724609375
    },
    {
     "seed": 2,
@@ -851,44 +688,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 37.852176666259766
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 37.86681365966797
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 37.85627365112305
+    "thr": 5.049259289073949,
+    "psnr": 36.875526428222656
    }
   ],
   "noise_sigma10": [
@@ -898,14 +706,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 29.472400665283203
+    "thr": 5.136533684518994,
+    "psnr": 29.321441650390625
    },
    {
     "seed": 1,
@@ -913,14 +722,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 29.46964454650879
+    "thr": 5.204668690074225,
+    "psnr": 29.32377815246582
    },
    {
     "seed": 2,
@@ -928,44 +738,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 29.47228240966797
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 29.47524642944336
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 29.472091674804688
+    "thr": 5.049259289073949,
+    "psnr": 29.31971549987793
    }
   ],
   "gaussian_blur_s2": [
@@ -975,14 +756,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 33.55463409423828
+    "thr": 5.136533684518994,
+    "psnr": 33.170021057128906
    },
    {
     "seed": 1,
@@ -990,14 +772,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 33.552947998046875
+    "thr": 5.204668690074225,
+    "psnr": 33.169761657714844
    },
    {
     "seed": 2,
@@ -1005,44 +788,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 33.547367095947266
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 33.55829620361328
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 33.553016662597656
+    "thr": 5.049259289073949,
+    "psnr": 33.167945861816406
    }
   ],
   "brightness_contrast": [
@@ -1052,14 +806,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 17.275779724121094
+    "thr": 5.136533684518994,
+    "psnr": 17.27142333984375
    },
    {
     "seed": 1,
@@ -1067,14 +822,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 17.277027130126953
+    "thr": 5.204668690074225,
+    "psnr": 17.271224975585938
    },
    {
     "seed": 2,
@@ -1082,44 +838,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 17.277578353881836
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 17.276004791259766
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 17.276582717895508
+    "thr": 5.049259289073949,
+    "psnr": 17.271080017089844
    }
   ],
   "fps_30_to_24": [
@@ -1129,14 +856,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.982128525545647,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 31.007064819335938
+    "thr": 5.127831215499912,
+    "psnr": 44.546016693115234
    },
    {
     "seed": 1,
@@ -1144,14 +872,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.6594077495966,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 31.00578498840332
+    "thr": 5.201372724543922,
+    "psnr": 44.69831085205078
    },
    {
     "seed": 2,
@@ -1159,44 +888,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252353424687634,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 31.006072998046875
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 31.0081787109375
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 31.005983352661133
+    "thr": 5.04926341349761,
+    "psnr": 44.62670135498047
    }
   ],
   "frame_drop10": [
@@ -1206,14 +906,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 1.5,
-    "ber": 0.3125,
-    "shift": -8,
-    "erased": 0.19999999999999996,
-    "thr": 5.068957749717791,
-    "psnr": 13.703330993652344
+    "z": 9.02703745716659,
+    "ber": 0.0,
+    "shift": -3,
+    "erased": 0.0,
+    "thr": 5.136533684518994,
+    "psnr": 12.649202346801758
    },
    {
     "seed": 1,
@@ -1221,14 +922,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 1.9414506867883021,
-    "ber": 0.23076923076923078,
-    "shift": -16,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 13.519726753234863
+    "z": 9.655073877025655,
+    "ber": 0.0,
+    "shift": -2,
+    "erased": 0.0,
+    "thr": 5.206767189098745,
+    "psnr": 12.685344696044922
    },
    {
     "seed": 2,
@@ -1236,44 +938,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 1.6035674514745464,
-    "ber": 0.2857142857142857,
-    "shift": -20,
-    "erased": 0.30000000000000004,
-    "thr": 5.068957749717791,
-    "psnr": 13.804363250732422
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 2.182820625326997,
-    "ber": 0.23529411764705882,
-    "shift": -20,
-    "erased": 0.15000000000000002,
-    "thr": 5.068957749717791,
-    "psnr": 13.490934371948242
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 2.32379000772445,
-    "ber": 0.2,
-    "shift": -20,
-    "erased": 0.25,
-    "thr": 5.068957749717791,
-    "psnr": 13.804206848144531
+    "z": 8.252340700133667,
+    "ber": 0.0,
+    "shift": -1,
+    "erased": 0.0,
+    "thr": 5.049259289073949,
+    "psnr": 12.719680786132812
    }
   ],
   "collusion2_avg": [
@@ -1284,14 +957,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 0.5,
     "false": 0,
-    "z": 3.7416573867739413,
+    "z": 5.508202649383775,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.30000000000000004,
-    "thr": 5.068957749717791,
-    "psnr": 43.70463562011719
+    "erased": 0.0,
+    "thr": 5.138886018439546,
+    "psnr": 43.16343307495117
    },
    {
     "seed": 1,
@@ -1300,14 +974,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 0.5,
     "false": 0,
-    "z": 3.6055512754639896,
+    "z": 5.519393164714515,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 43.48590087890625
+    "erased": 0.0,
+    "thr": 5.153502696381151,
+    "psnr": 43.275917053222656
    },
    {
     "seed": 2,
@@ -1317,45 +992,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.6055512754639896,
+    "z": 4.705589104568987,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 43.429405212402344
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3",
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 3.6055512754639896,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 43.487239837646484
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4",
-     "user0"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 2.5,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.19999999999999996,
-    "thr": 5.068957749717791,
-    "psnr": 42.91067123413086
+    "erased": 0.0,
+    "thr": 5.043007298683925,
+    "psnr": 43.724853515625
    }
   ],
   "collusion2_min": [
@@ -1367,13 +1011,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.7416573867739413,
+    "z": 4.718847742517365,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.30000000000000004,
-    "thr": 5.068957749717791,
-    "psnr": 43.03165817260742
+    "erased": 0.0,
+    "thr": 5.17783025485915,
+    "psnr": 41.909210205078125
    },
    {
     "seed": 1,
@@ -1383,13 +1028,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.6055512754639896,
+    "z": 4.872825606888472,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 42.74266052246094
+    "erased": 0.0,
+    "thr": 5.122435274170693,
+    "psnr": 42.07215118408203
    },
    {
     "seed": 2,
@@ -1399,45 +1045,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.6055512754639896,
+    "z": 4.0655441762098254,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 42.66617202758789
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3",
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 3.6055512754639896,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 42.731266021728516
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4",
-     "user0"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 3.2071349029490928,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.30000000000000004,
-    "thr": 5.068957749717791,
-    "psnr": 41.89647674560547
+    "erased": 0.0,
+    "thr": 5.002012232053628,
+    "psnr": 42.6673583984375
    }
   ],
   "collusion2_max": [
@@ -1449,13 +1064,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.7416573867739413,
+    "z": 4.502145257505152,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.30000000000000004,
-    "thr": 5.068957749717791,
-    "psnr": 42.93483352661133
+    "erased": 0.0,
+    "thr": 5.2065416276913075,
+    "psnr": 41.76679992675781
    },
    {
     "seed": 1,
@@ -1465,13 +1081,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.6055512754639896,
+    "z": 4.340394479543556,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 42.62202835083008
+    "erased": 0.0,
+    "thr": 5.136882134285351,
+    "psnr": 41.928924560546875
    },
    {
     "seed": 2,
@@ -1480,46 +1097,15 @@
      "user3"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 0.5,
     "false": 0,
-    "z": 3.6055512754639896,
+    "z": 5.632250411148741,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 42.53831481933594
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3",
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 3.6055512754639896,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 42.61621856689453
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4",
-     "user0"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 3.3565855667130946,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.25,
-    "thr": 5.068957749717791,
-    "psnr": 41.76876449584961
+    "erased": 0.0,
+    "thr": 5.109700702111141,
+    "psnr": 42.572471618652344
    }
   ],
   "collusion2_interleave": [
@@ -1531,13 +1117,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.7416573867739413,
+    "z": 4.693172167735883,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.30000000000000004,
-    "thr": 5.068957749717791,
-    "psnr": 43.196441650390625
+    "erased": 0.0,
+    "thr": 5.243838307713705,
+    "psnr": 43.90049743652344
    },
    {
     "seed": 1,
@@ -1547,13 +1134,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.6055512754639896,
+    "z": 3.2981634363324144,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 42.91463851928711
+    "erased": 0.0,
+    "thr": 5.018599947439804,
+    "psnr": 43.87004470825195
    },
    {
     "seed": 2,
@@ -1563,45 +1151,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.6055512754639896,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 42.83933639526367
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3",
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 3.6055512754639896,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.35,
-    "thr": 5.068957749717791,
-    "psnr": 42.90852355957031
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4",
-     "user0"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
+    "z": 5.096442036005476,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.12177658081055
+    "thr": 5.122435274170693,
+    "psnr": 44.3453369140625
    }
   ],
   "collusion3_avg": [
@@ -1614,13 +1171,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.5777087639996634,
+    "z": 3.1690473101602565,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 43.088626861572266
+    "thr": 5.002938510022173,
+    "psnr": 42.647518157958984
    },
    {
     "seed": 1,
@@ -1631,13 +1189,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.1304951684997055,
+    "z": 3.581664345166939,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.70097351074219
+    "thr": 4.970900904369812,
+    "psnr": 42.669471740722656
    },
    {
     "seed": 2,
@@ -1647,48 +1206,15 @@
      "user4"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 0.3333333333333333,
     "false": 0,
-    "z": 3.5777087639996634,
+    "z": 5.146979348985916,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.77344512939453
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3",
-     "user4",
-     "user0"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.024922359499621,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.69102096557617
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4",
-     "user0",
-     "user1"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 2.6832815729997477,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.594913482666016
+    "thr": 4.970900904369812,
+    "psnr": 43.46268081665039
    }
   ],
   "collusion3_min": [
@@ -1701,13 +1227,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 2.6678918753996625,
+    "z": 3.067561214605699,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.15000000000000002,
-    "thr": 5.068957749717791,
-    "psnr": 41.53765106201172
+    "erased": 0.0,
+    "thr": 5.281833691879211,
+    "psnr": 40.723472595214844
    },
    {
     "seed": 1,
@@ -1718,13 +1245,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 1.885618083164127,
+    "z": 3.5459797721015063,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.09999999999999998,
-    "thr": 5.068957749717791,
-    "psnr": 41.331932067871094
+    "erased": 0.0,
+    "thr": 5.246109685954184,
+    "psnr": 41.04295349121094
    },
    {
     "seed": 2,
@@ -1735,47 +1263,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.5,
+    "z": 3.4047416505767036,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.19999999999999996,
-    "thr": 5.068957749717791,
-    "psnr": 41.670875549316406
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3",
-     "user4",
-     "user0"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 1.8073922282301278,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.25,
-    "thr": 5.068957749717791,
-    "psnr": 41.661231994628906
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4",
-     "user0",
-     "user1"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 2.6678918753996625,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.15000000000000002,
-    "thr": 5.068957749717791,
-    "psnr": 41.191261291503906
+    "erased": 0.0,
+    "thr": 5.108041057363723,
+    "psnr": 41.64760208129883
    }
   ],
   "collusion3_max": [
@@ -1788,13 +1283,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 2.32379000772445,
+    "z": 2.3267999929129566,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.25,
-    "thr": 5.068957749717791,
-    "psnr": 41.37004852294922
+    "erased": 0.0,
+    "thr": 5.259046486140824,
+    "psnr": 40.61293029785156
    },
    {
     "seed": 1,
@@ -1805,13 +1301,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.0,
+    "z": 2.7658973608993316,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.19999999999999996,
-    "thr": 5.068957749717791,
-    "psnr": 41.156917572021484
+    "erased": 0.0,
+    "thr": 5.233210610406471,
+    "psnr": 40.87078857421875
    },
    {
     "seed": 2,
@@ -1822,47 +1319,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.2071349029490928,
+    "z": 4.100702362709216,
     "ber": 0.0,
     "shift": 0,
-    "erased": 0.30000000000000004,
-    "thr": 5.068957749717791,
-    "psnr": 41.473655700683594
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3",
-     "user4",
-     "user0"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 2.6726124191242437,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.30000000000000004,
-    "thr": 5.068957749717791,
-    "psnr": 41.508365631103516
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4",
-     "user0",
-     "user1"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 2.5,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.19999999999999996,
-    "thr": 5.068957749717791,
-    "psnr": 41.04345703125
+    "erased": 0.0,
+    "thr": 5.199023359787429,
+    "psnr": 41.47113037109375
    }
   ],
   "collusion3_interleave": [
@@ -1875,13 +1339,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.5777087639996634,
+    "z": 3.1690473101602565,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.31724166870117
+    "thr": 5.002938510022173,
+    "psnr": 41.379600524902344
    },
    {
     "seed": 1,
@@ -1892,13 +1357,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.1304951684997055,
+    "z": 3.581664345166939,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 41.975040435791016
+    "thr": 4.970900904369812,
+    "psnr": 41.219600677490234
    },
    {
     "seed": 2,
@@ -1908,48 +1374,15 @@
      "user4"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 0.3333333333333333,
     "false": 0,
-    "z": 3.5777087639996634,
+    "z": 5.146979348985916,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.14897155761719
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3",
-     "user4",
-     "user0"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.024922359499621,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.09217071533203
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4",
-     "user0",
-     "user1"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 2.6832815729997477,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 41.81022644042969
+    "thr": 4.970900904369812,
+    "psnr": 42.08446502685547
    }
   ],
   "collusion3_majority": [
@@ -1962,13 +1395,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.5777087639996634,
+    "z": 3.1690473101602565,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 43.68301010131836
+    "thr": 5.002938510022173,
+    "psnr": 42.18881607055664
    },
    {
     "seed": 1,
@@ -1979,13 +1413,14 @@
     ],
     "top1": true,
     "accused": false,
+    "caught": 0.0,
     "false": 0,
-    "z": 3.1304951684997055,
+    "z": 3.581664345166939,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.70109176635742
+    "thr": 4.970900904369812,
+    "psnr": 41.89701461791992
    },
    {
     "seed": 2,
@@ -1995,48 +1430,15 @@
      "user4"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 0.3333333333333333,
     "false": 0,
-    "z": 3.5777087639996634,
+    "z": 5.146979348985916,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.276283264160156
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3",
-     "user4",
-     "user0"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.024922359499621,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.022796630859375
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4",
-     "user0",
-     "user1"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 2.6832815729997477,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 42.37006759643555
+    "thr": 4.970900904369812,
+    "psnr": 43.47159957885742
    }
   ],
   "removal_estimate_subtract": [
@@ -2046,14 +1448,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 38.751590728759766
+    "thr": 5.136533684518994,
+    "psnr": 36.31573486328125
    },
    {
     "seed": 1,
@@ -2061,14 +1464,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 38.74028015136719
+    "thr": 5.204668690074225,
+    "psnr": 36.31510543823242
    },
    {
     "seed": 2,
@@ -2076,44 +1480,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 38.74662780761719
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 38.773101806640625
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 38.73908615112305
+    "thr": 5.049259289073949,
+    "psnr": 36.31928634643555
    }
   ],
   "removal_nlm_denoise": [
@@ -2123,14 +1498,15 @@
      "user0"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.02703745716659,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 34.91896057128906
+    "thr": 5.136533684518994,
+    "psnr": 34.869720458984375
    },
    {
     "seed": 1,
@@ -2138,14 +1514,15 @@
      "user1"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 9.672618088027361,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 34.9155387878418
+    "thr": 5.204668690074225,
+    "psnr": 34.868186950683594
    },
    {
     "seed": 2,
@@ -2153,44 +1530,15 @@
      "user2"
     ],
     "top1": true,
-    "accused": false,
+    "accused": true,
+    "caught": 1.0,
     "false": 0,
-    "z": 4.47213595499958,
+    "z": 8.252340700133667,
     "ber": 0.0,
     "shift": 0,
     "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 34.91485595703125
-   },
-   {
-    "seed": 3,
-    "culprits": [
-     "user3"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 34.91604232788086
-   },
-   {
-    "seed": 4,
-    "culprits": [
-     "user4"
-    ],
-    "top1": true,
-    "accused": false,
-    "false": 0,
-    "z": 4.47213595499958,
-    "ber": 0.0,
-    "shift": 0,
-    "erased": 0.0,
-    "thr": 5.068957749717791,
-    "psnr": 34.91642761230469
+    "thr": 5.049259289073949,
+    "psnr": 34.87090301513672
    }
   ]
  }

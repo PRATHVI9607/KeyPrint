@@ -165,11 +165,11 @@ Measured on a laptop with a software encoder (not a phone). Full tables: [result
 
 | Claim | Number |
 |---|---|
-| Add one recipient | about **0.03 s** (re-encoding per person: about 3 s) |
-| 50 recipients, 60 s clip, total sender time | **6.0 s** vs 160 s for re-encoding per person |
-| Cheaper than re-encoding from | the **2nd** recipient |
+| Add one recipient | about **0.03 s** (re-encoding per person: about 9 s) |
+| 50 recipients, 60 s clip, total sender time | **8.0 s** vs 447 s for re-encoding per person |
+| Cheaper than re-encoding from | the **1st** recipient |
 | Protections held in the comparison | **5 of 5** (next best: 3 of 5) |
-| Leaker named after low-quality re-encode, 60 s clip | score about **9.2** vs line about **5.0**; innocent about 0 |
+| Leaker named after re-encode, crop, scale, noise, blur, frame drop, removal (60 s clip) | **3 of 3** trials each, score about **9.0** vs line about **5.0** |
 | Wrongly accusing an innocent | bounded at 1 in a million; **0** seen in every test |
 | Video needed to name a single leaker | about **20 s** |
 | Picture quality loss from the mark | invisible (about 41 dB PSNR) |
@@ -179,7 +179,7 @@ Measured on a laptop with a software encoder (not a phone). Full tables: [result
 
 ## 6. Be honest about these (say them before you're asked)
 
-- **Costs.** Each recipient's file is about 1.5x a normal video, and protecting is several times slower than a
+- **Costs.** Each recipient's file is about 1.45x a normal video, and protecting is about 4x slower than a
   plain encode. That is the price of storing two versions and marking them.
 - **Not on a phone yet.** Timings are from a laptop. The Android part has a working file reader (tested against
   files made here) but the app hasn't run on a device.
@@ -202,7 +202,7 @@ A password can be forwarded with the file, and it doesn't tell you who leaked. O
 password-protected file holds 2 of 5 protections.
 
 **Why not watermark a separate copy for each person?**
-It works, but each person costs a full re-encode (about 3 s per minute of video, and in practice a server). We
+It works, but each person costs a full re-encode (about 9 s per minute of video here, and in practice a server). We
 encode once and add a person in 0.03 s.
 
 **Can Ravi remove the mark?**
@@ -211,7 +211,8 @@ and changes key every half second. In our tests, denoising and estimate-and-subt
 
 **What if Ravi crops or re-encodes the video before leaking?**
 We line the leak up against the master first, undoing crop, rescaling and dropped frames. Then we read the
-marks. The attack results table shows which attacks we survive and which we don't.
+marks. In our tests that survived crop up to 40%, shrinking to 160x90, rotation, heavy noise and blur, and mirroring
+(after a fix). See docs/RESULTS.md.
 
 **Can two people combine their copies?**
 Yes, and the code is designed for that, but it needs longer videos to formally accuse them: a few minutes for

@@ -271,7 +271,13 @@ def detect_bits(leak, A, B, segs, fps, h, search=20):
     mean = lambda t: (A[t].astype(np.float32) + B[t].astype(np.float32)) / 2
     # global spatial registration first (crop / zoom would break thumbnail time matching)
     ts = np.linspace(0, min(T, nL, 45) - 1, 10).astype(int)  # early frames: time drift (drops) still small
-    wp = _register(np.stack([leak[t].astype(np.float32) for t in ts]), np.stack([mean(t) for t in ts]))
+    Ms = np.stack([mean(t) for t in ts])
+    # a mirrored or upside-down leak defeats the (reflection-free) affine fit: undo it first
+    flips = [lambda L: L, lambda L: L[:, :, ::-1], lambda L: L[:, ::-1, :], lambda L: L[:, ::-1, ::-1]]
+    thumb = lambda X: np.stack([cv2.resize(x.astype(np.float32), (32, 18), interpolation=cv2.INTER_AREA) for x in X]).ravel()
+    tm = thumb(Ms)
+    leak = flips[int(np.argmax([np.corrcoef(thumb(f(leak[ts])), tm)[0, 1] for f in flips]))](leak)
+    wp = _register(np.stack([leak[t].astype(np.float32) for t in ts]), Ms)
     fl = cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP
     if wp is None:
         Vm, warp = 1.0, (lambda f: f.astype(np.float32))

@@ -60,28 +60,28 @@ Against plain MP4, one-key file encryption, CENC-style DRM and re-encoding a mar
 | | KeyPrint | Re-encode per recipient |
 |---|---|---|
 | Protections held (outsider, forward, wrong person, tamper, trace) | **5/5** | 3/5 |
-| Add one recipient, 60 s clip | **~0.03 s** | ~3.2 s |
-| Total sender time, 60 s clip, 50 recipients | **6.0 s** | 160 s |
-| Break-even recipients | KeyPrint cheaper from **N = 2** | |
+| Add one recipient, 60 s clip | **0.031 s** | 8.9 s |
+| Total sender time, 60 s clip, 50 recipients | **8.0 s** | 447 s |
+| Break-even recipients | KeyPrint cheaper from **N = 1** | |
 
 Costs, stated plainly:
 
-- Protect time is about 2.3x a plain encode.
-- Each recipient's file is about 1.38x plain size.
+- Protect time is about 4.2x a plain encode.
+- Each recipient's file is about 1.45x plain size.
 - The sender's master is the largest overhead.
-- Opening takes about 0.15 s to first frame, against 0.06 to 0.09 s for plain.
+- Opening takes about 0.14 s to first frame, against 0.06 to 0.09 s for plain.
 
 Security: an independent review found 10 issues, all fixed test-first. One exception: the face gate is enforceable
-only on Android, through a biometric-bound Keystore key. Attack robustness of the watermark is in
-[results/attacks.md](results/attacks.md).
+only on Android, through a biometric-bound Keystore key. Full verdict per claim, attack results and diagrams: **[docs/RESULTS.md](docs/RESULTS.md)**. A single leaker
+was named in every trial of every single-leaker attack (re-encode, scale, crop, noise, blur, fps change, frame
+drop, removal), with 0 false accusations.
 
 ## Limits
 
 - Timings are from a laptop, not a phone.
 - In Python the "hardware" key is a file, and the face gate is software policy. The Android `:app` module binds the
   key to a strong biometric, but it has not been run on a device.
-- Naming a single leaker needs roughly 40 or more marked segments. With the default (every segment marked) that is
-  a clip of about 40 s or longer. Naming colluders needs a few hundred segments, so videos of several minutes.
+- Naming a single leaker needs roughly 40 or more marked half-second segments, so a clip of about 20 s or longer. Naming colluders needs a few hundred segments, so videos of several minutes.
 - Filming the screen with another camera cannot be prevented; tracing such a copy is untested.
 - Per-segment variants under different keys is a known idea (AACS). The contribution is doing it on the
   capturing phone with no server, plus device and contact binding, a face gate and whole-container encryption.

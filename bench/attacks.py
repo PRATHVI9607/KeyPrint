@@ -95,6 +95,11 @@ ATTACKS["gaussian_blur_s2"] = ("luma", lambda L, r: np.stack([cv2.GaussianBlur(f
 ATTACKS["brightness_contrast"] = ("luma", lambda L, r: L * 1.2 + 15)
 ATTACKS["fps_30_to_24"] = ("ffmpeg", lambda s, o: ff(["-i", s, "-vf", "fps=24", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", o]))
 ATTACKS["frame_drop10"] = ("luma", drop_frames)
+ATTACKS["hflip_mirror"] = ("ffmpeg", lambda s, o: ff(["-i", s, "-vf", "hflip", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", o]))
+ATTACKS["rotate5"] = ("ffmpeg", lambda s, o: ff(["-i", s, "-vf", "rotate=5*PI/180", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", o]))
+ATTACKS["crop40_crf40"] = ("ffmpeg", lambda s, o: ff(["-i", s, "-vf", "crop=iw*0.6:ih*0.6,scale=640:360", "-c:v", "libx264", "-preset", "veryfast", "-crf", "40", o]))
+ATTACKS["scale160x90_crf40"] = ("ffmpeg", lambda s, o: ff(["-i", s, "-vf", "scale=160:90,scale=640:360", "-c:v", "libx264", "-preset", "veryfast", "-crf", "40", o]))
+ATTACKS["noise40_blur4_crf40"] = ("ffmpeg", lambda s, o: ff(["-i", s, "-vf", "noise=alls=40:allf=t,gblur=sigma=4", "-c:v", "libx264", "-preset", "veryfast", "-crf", "40", o]))
 for k in (2, 3):
     for kind in ("avg", "min", "max", "interleave") + (("majority",) if k == 3 else ()):
         ATTACKS[f"collusion{k}_{kind}"] = ("collude", (k, collude(kind)))
@@ -198,7 +203,7 @@ def run(seeds=5, seconds=20, recipients=5, only=None, log=print):
 
 def markdown(res):
     c = res["config"]
-    L = [f"# Attack robustness\n", f"{c['seeds']} seeds x {c['recipients']} recipients, {c['seconds']} s clip (= {c['seconds']} dual segments), alpha={c['alpha']}, "
+    L = [f"# Attack robustness\n", f"{c['seeds']} seeds x {c['recipients']} recipients, {c['seconds']} s clip (= {c['seconds'] * 2} dual half-second segments), alpha={c['alpha']}, "
          f"false-accuse target {c['false_accuse']}. Collusion rows: accused/top1 = any colluder; per-colluder caught = mean share of colluders accused; z = best colluder. BER = observed bits matching no culprit.\n",
          "| attack | trials | top1 | accused | per-colluder caught | false acc. | mean z | BER | erased | PSNR dB | errors |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for a, s in res["summary"].items():
