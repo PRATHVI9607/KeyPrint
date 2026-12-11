@@ -159,7 +159,7 @@ def page_overview():
 intended phone, refuse tampering, and point back to the recipient if it leaks.
 
 **The flow in this demo**
-1. **Protect** - the sender encodes 1-second segments; chosen segments get two invisibly marked variants (A/B); the
+1. **Protect** - the sender encodes half-second segments; chosen segments get two invisibly marked variants (A/B); the
    whole container is encrypted and signed.
 2. **Enrol** - recipients' keys are pinned with a 12-digit code check; phone number and face are registered.
 3. **Share** - one file per recipient, holding *their* A/B pattern, sealed to their phone key and number.
@@ -195,7 +195,7 @@ intended phone, refuse tampering, and point back to the recipient if it leaks.
 
 def page_protect():
     st.header("1 · Protect (sender phone)")
-    st.write("The sender records a video. KeyPrint cuts it into 1-second segments, picks which ones are stored in two "
+    st.write("The sender records a video. KeyPrint cuts it into half-second segments, picks which ones are stored in two "
              "invisibly marked variants, encrypts the **whole container** and signs it. This master file never leaves the sender.")
     c1, c2 = st.columns(2)
     with c1:

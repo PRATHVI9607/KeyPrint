@@ -97,7 +97,7 @@ Each step lists **Do** (the exact clicks), **You should see** (what appeared in 
 - Only a signed header in clear (keys, Merkle root, lengths), then random-looking bytes
 
 **Say:**
-> "The sender cuts the video into one-second segments. About two thirds are stored in two invisibly different
+> "The sender cuts the video into half-second segments. Each one is stored in two invisibly different
 > versions. Then the **whole container** is encrypted, as the mentors required. A normal tool can't even tell it's
 > a video. This master never leaves the sender's phone."
 
