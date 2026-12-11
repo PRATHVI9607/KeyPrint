@@ -24,6 +24,7 @@ from keyprint.sender import Sender  # noqa: E402
 
 W, H, FPS = 640, 360, 30
 ff = lambda a: subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"] + a, check=True)
+SEG = 15  # sender default segment length (0.5 s); the attacker is assumed to know it
 u8 = lambda x: np.clip(np.rint(x), 0, 255).astype(np.uint8)
 
 
@@ -53,10 +54,10 @@ def crop_resize(frac):
 def estimate_subtract(L, rng):
     # attacker knows segment boundaries; estimates the static per-segment mark as the mean high-pass residual
     out = L.copy()
-    for a in range(0, len(L) - FPS + 1, FPS):
-        seg = L[a:a + FPS]
+    for a in range(0, len(L) - SEG + 1, SEG):
+        seg = L[a:a + SEG]
         est = np.mean([f - cv2.GaussianBlur(f, (0, 0), 6) for f in seg], axis=0)
-        out[a:a + FPS] = seg - est
+        out[a:a + SEG] = seg - est
     return out
 
 
@@ -133,7 +134,14 @@ def trial(world, attack, seed, idx):
     if kind == "ffmpeg":
         fn(P(culprits[0] + ".mp4"), out)
     elif kind == "luma":
-        write_luma(fn(ref_luma.astype(np.float32), rng), out)
+        if fn is drop_frames:
+            atk = drop_frames(ref_luma, rng)
+        else:  # 30-frame chunks (segment-aligned): a whole-clip float copy OOM-killed the host
+            atk = np.empty_like(ref_luma)
+            for a in range(0, len(ref_luma), 30):
+                atk[a:a + 30] = u8(fn(ref_luma[a:a + 30].astype(np.float32), rng))
+        write_luma(atk, out)
+        del atk
     else:
         Ls = [ref_luma] + [video.decode_luma(P(c + ".mp4"), W, H, FPS) for c in culprits[1:]]
         T = min(map(len, Ls)); write_luma(fn[1]([L[:T] for L in Ls], rng), out)
