@@ -15,12 +15,12 @@ refuses every attack we throw at it, and KeyPrint holds protections that current
 ### 1.1 Get the code
 
 ```
-git clone https://github.com/Atomiicradius/keyprint-demo
-cd keyprint-demo
+git clone https://github.com/PRATHVI9607/KeyPrint
+cd KeyPrint
 uv sync
 ```
 
-Use Python 3.10 or newer. Always use `python -m pip` and `python -m streamlit`, so everything runs in the same Python.
+Use Python 3.10 or newer and [uv](https://docs.astral.sh/uv/). `uv sync` creates `.venv` and installs everything; always start tools with `uv run`.
 
 ### 1.2 Get FFmpeg (needed for every video step)
 
@@ -28,8 +28,8 @@ Use Python 3.10 or newer. Always use `python -m pip` and `python -m streamlit`, 
 1. Download **ffmpeg-release-essentials.zip** from https://www.gyan.dev/ffmpeg/builds/
 2. Unzip it and copy its `bin` folder into the project:
    ```
-   keyprint-demo\ffmpeg\bin\ffmpeg.exe
-   keyprint-demo\ffmpeg\bin\ffprobe.exe
+   KeyPrint\ffmpeg\bin\ffmpeg.exe
+   KeyPrint\ffmpeg\bin\ffprobe.exe
    ```
    The app finds it there automatically. The folder is git-ignored.
 
@@ -41,7 +41,7 @@ or `sudo apt install ffmpeg` on Linux.
 ```
 uv run pytest -q
 ```
-It should print **49 passed** (about 1 minute). If it does, the crypto, the video pipeline and FFmpeg all work.
+It should print **51 passed** (about 2 minutes). If it does, the crypto, the video pipeline and FFmpeg all work.
 
 ### 1.4 Start the app
 
@@ -61,7 +61,7 @@ A browser tab opens at http://localhost:8501. **Allow camera access** when the b
 
 ## 2. Before you present: checklist
 
-- [ ] `uv run pytest -q` says 49 passed on the presenting laptop
+- [ ] `uv run pytest -q` says 51 passed on the presenting laptop
 - [ ] App open in the browser, camera allowed, laptop on charge
 - [ ] Overview page showing, demo reset
 - [ ] A teammate ready to be "Meera" on camera (and someone to be the "intruder")
@@ -217,10 +217,10 @@ just above the dashed threshold line (in our run z = 4.36 against 4.27; protect 
 
 **Do:** **8 · Correctness** → **Run the test suite now**.
 
-**You should see:** **49 passed**.
+**You should see:** **51 passed**.
 
 **Say:**
-> "Forty-nine automated tests. Each one is an attack or a property from the PRD: bit flips, truncation, capsule
+> "Fifty-one automated tests. Each one is an attack or a property from the PRD: bit flips, truncation, capsule
 > swaps, a face check before decryption, tracing. All pass."
 
 ---
@@ -273,7 +273,7 @@ about 190 to 300 (PRD table 11.3). With short clips we can report a ranking, not
 
 | Problem | Fix |
 |---|---|
-| `FileNotFoundError [WinError 2]` or "FFmpeg not found" | Put `ffmpeg.exe` and `ffprobe.exe` in `keyprint-demo\ffmpeg\bin\` (section 1.2) and restart |
+| `FileNotFoundError [WinError 2]` or "FFmpeg not found" | Put `ffmpeg.exe` and `ffprobe.exe` in `KeyPrint\ffmpeg\bin\` (section 1.2) and restart |
 | `ModuleNotFoundError` (skimage, cv2, ...) | `uv sync`, then start with `uv run streamlit run app.py` |
 | Camera shows nothing | Allow camera in the browser (padlock icon in the address bar), or use **Upload photos** or **Simulated** |
 | "face models missing" | The two `.onnx` files must be in `models/` (they're in the repo) |
@@ -293,6 +293,6 @@ about 190 to 300 (PRD table 11.3). With short clips we can report a ranking, not
 | `keyprint/` | Reference implementation: `sender.py`, `receiver.py`, `container.py`, `crypto.py`, `video.py`, `tardos.py` |
 | `keyprint/face_real.py` | Real face check (YuNet + SFace) and the head-turn liveness check |
 | `keyprint/compare_live.py` | Live comparison against current methods |
-| `tests/` | 49 tests |
+| `tests/` | 51 tests |
 | `docs/PRD.md` | Product requirements document |
 | `results/compare_live.json` | Last saved comparison result |

@@ -177,7 +177,8 @@ def test_variant_pattern_differs_and_stream_decodes_clean(world):
                        capture_output=True)
     assert p.returncode == 0 and p.stderr == b""             # spliced stream decodes with no errors
     luma = video.decode_luma(rr["stream"], rr["w"], rr["h"])
-    assert len(luma) == rr["segments"] * 30
+    assert len(luma) == rr["segments"] * video.SEG_FRAMES
+    assert rr["manifest"]["seg"] == video.SEG_FRAMES
 
 
 def test_trace_identifies_leaker_after_reencode(world):
@@ -193,3 +194,23 @@ def test_trace_identifies_leaker_after_reencode(world):
     assert "Meera" not in out["accused"]
     assert out["ranking"][0]["user"] == "Ravi"
     assert out["ranking"][0]["matched"] > out["ranking"][1]["matched"]
+
+
+def test_manifest_without_seg_still_opens_and_traces(tmp_path, monkeypatch):
+    """Files written before the "seg" field existed: readers fall back to fps frames per segment."""
+    import json
+    from keyprint import sender
+    real = json.dumps
+    monkeypatch.setattr(sender.json, "dumps", lambda o, *a, **k: real({x: y for x, y in o.items() if x != "seg"}, *a, **k)
+                        if isinstance(o, dict) else real(o, *a, **k))
+    P = lambda *a: str(tmp_path.joinpath(*a))
+    video.synth_clip(P("c.mp4"), 4)
+    asha, ravi = Sender(P("asha")), Receiver(P("ravi"), "+91 98450 11111")
+    asha.protect(P("c.mp4"), P("m.kpf"), fraction=1.0, seg_frames=30)
+    ravi.face.enrol(face.simulated_embedding("ravi", 0.0))
+    ravi.pin_sender(asha.card(), asha.card()["code"])
+    asha.add_contact("Ravi", "+91 98450 11111", ravi.card(), ravi.card()["code"])
+    asha.share(P("m.kpf"), "Ravi", P("ravi.kpf"))
+    rr = ravi.open(P("ravi.kpf"), face.simulated_embedding("ravi", .15, 1), out_mp4=P("rv.mp4"))
+    assert "seg" not in rr["manifest"] and rr["segments"] == 4
+    assert asha.trace(P("m.kpf"), P("rv.mp4"))["segments_used"] == 4

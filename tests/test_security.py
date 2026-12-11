@@ -128,7 +128,7 @@ def test_no_decrypt_before_face(env, monkeypatch):
 def test_contact_binding_and_normalisation(env):
     P = env["P"]
     r = Receiver(P("ravi"), "+919845011111")             # same number, no spaces
-    assert r.open(P("v1.kpf"), ME("ravi"))["segments"] == 8
+    assert r.open(P("v1.kpf"), ME("ravi"))["segments"] == 16
     for bad in ("+919845011112", "919845011111", "+91 98450 1111"):
         with pytest.raises(GateError) as e:
             Receiver(P("ravi"), bad).open(P("v1.kpf"), ME("ravi"))
@@ -163,8 +163,8 @@ def test_splice_is_bit_exact(env):
     luma = video.decode_luma(out["stream"], rec["w"], rec["h"])
     code = rec["recipients"]["Ravi"]["code"]
     for i in range(rec["n"]):
-        want = (d0, d1)[code[str(i)]][i * 30:(i + 1) * 30]
-        assert np.array_equal(luma[i * 30:(i + 1) * 30], want), i
+        want = (d0, d1)[code[str(i)]][i * video.SEG_FRAMES:(i + 1) * video.SEG_FRAMES]
+        assert np.array_equal(luma[i * video.SEG_FRAMES:(i + 1) * video.SEG_FRAMES], want), i
 
 
 # the two variants differ by a small, bounded amount

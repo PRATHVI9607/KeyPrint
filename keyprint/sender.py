@@ -1,6 +1,8 @@
 """Sender side: protect (M1 to M3, M5, M6), share (M4), trace."""
 import base64
 import hashlib
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import os
@@ -51,41 +53,53 @@ class Sender:
         crypto.write_json(self.cpath, self.contacts)
 
     # ---------------------------------------------------------------- protect (M1, M2, M5, M6)
-    def protect(self, src, out, fraction=0.5, alpha=1.7, crf=23, fps=30, w=640, h=360, max_seconds=None):
+    def protect(self, src, out, fraction=0.5, alpha=1.7, crf=23, fps=30, w=640, h=360, max_seconds=None,
+                seg_frames=None):
+        seg_n = seg_frames or video.SEG_FRAMES
         t0 = time.time()
         frames = video.read_yuv(src, w, h, fps, max_seconds)
-        nseg = len(frames) // fps
-        frames = frames[:nseg * fps]
+        nseg = len(frames) // seg_n
+        frames = frames[:nseg * seg_n]
         vid, ms = os.urandom(16), os.urandom(32)
-        dual = scheduler.choose_dual(frames, fps, h, fraction)
+        dual = scheduler.choose_dual(frames, seg_n, h, fraction)
         dset = set(dual)
         t_sched = time.time()
-        enc0, enc1 = video.Encoder(w, h, fps, crf), video.Encoder(w, h, fps, crf)
-        gray = np.full((fps, h * 3 // 2, w), 128, np.uint8)
-        gray[:, h:] = 128
-        for i in range(nseg):
-            seg = frames[i * fps:(i + 1) * fps]
-            if i in dset:
-                delta = video.mark_field(seg[:, :h], wm_seed(ms, vid, i))
-                enc0.write(video.embed(seg, +1, alpha, delta))
-                enc1.write(video.embed(seg, -1, alpha, delta))
-            else:
-                enc0.write(seg)
-                enc1.write(gray)  # cheap filler so GOP index equals segment index
+        enc0, enc1 = video.Encoder(w, h, fps, crf, keyint=seg_n), video.Encoder(w, h, fps, crf, keyint=seg_n)
+
+        def mark(i):
+            seg = frames[i * seg_n:(i + 1) * seg_n]
+            delta = video.mark_field(seg[:, :h], wm_seed(ms, vid, i))
+            return video.embed(seg, +1, alpha, delta), video.embed(seg, -1, alpha, delta)
+
+        # OpenCV releases the GIL, so segments are marked in parallel; a bounded window keeps
+        # memory flat and results are consumed in order so the GOP order is unchanged.
+        nw = min(os.cpu_count() or 1, 8)
+        with ThreadPoolExecutor(nw) as ex:
+            pend = deque()
+            for i in range(nseg):
+                if i in dset:
+                    pend.append((i, ex.submit(mark, i)))
+                else:
+                    pend.append((i, None))
+                while len(pend) > 2 * nw:
+                    self._drain(pend, frames, seg_n, enc0, enc1)
+            while pend:
+                self._drain(pend, frames, seg_n, enc0, enc1)
         g0, g1 = video.split_gops(enc0.finish()), video.split_gops(enc1.finish())
-        assert len(g0) == len(g1) == nseg, (len(g0), len(g1), nseg)
+        assert len(g0) == nseg and len(g1) == len(dual), (len(g0), len(g1), nseg, len(dual))
+        g1 = dict(zip(dual, g1))  # enc1 holds only the dual segments, in order
         t_enc = time.time()
 
         blobs, entries = [], []
         for i in range(nseg):
-            for v, gop in ((0, g0[i]), (1, g1[i])):
+            for v, gop in ((0, g0[i]), (1, g1.get(i))):
                 if v == 1 and i not in dset:
                     continue
                 aad = vid + struct.pack(">IB", i, v)
                 blob = crypto.wrap(seg_key(ms, vid, i, v), gop, aad)
                 blobs.append(blob)
                 entries.append([i, v, len(blob)])
-        manifest = json.dumps({"v": 1, "n": nseg, "fps": fps, "w": w, "h": h, "dual": dual,
+        manifest = json.dumps({"v": 1, "n": nseg, "fps": fps, "seg": seg_n, "w": w, "h": h, "dual": dual,
                                "blobs": entries}).encode()
         inner = struct.pack(">I", len(manifest)) + manifest + b"".join(blobs)
         root = crypto.merkle_root(blobs)
@@ -100,11 +114,21 @@ class Sender:
 
         # Nuida bias: two-point code, resists 3 colluders far better than uniform words
         p = {str(i): random.SystemRandom().choice(tardos.NUIDA) for i in dual}
-        rec = {"video_id": vid.hex(), "ms": b64(crypto.wrap(self.wrap_key, ms, vid)), "n": nseg, "fps": fps, "w": w, "h": h,
+        rec = {"video_id": vid.hex(), "ms": b64(crypto.wrap(self.wrap_key, ms, vid)), "n": nseg, "fps": fps, "seg": seg_n, "w": w, "h": h,
                "dual": dual, "alpha": alpha, "p": p, "recipients": {}, "merkle_root": root.hex()}
         crypto.write_json(os.path.join(self.home, "videos", vid.hex() + ".json"), rec)
         return {"video_id": vid.hex(), "segments": nseg, "dual": len(dual), "bytes": os.path.getsize(out),
                 "t_read_schedule": t_sched - t0, "t_encode": t_enc - t_sched, "t_seal": t_end - t_enc}
+
+    @staticmethod
+    def _drain(pend, frames, seg_n, enc0, enc1):
+        i, fut = pend.popleft()
+        if fut is None:
+            enc0.write(frames[i * seg_n:(i + 1) * seg_n])
+        else:
+            a, b = fut.result()
+            enc0.write(a)
+            enc1.write(b)
 
     def _record(self, vid_hex):
         if not isinstance(vid_hex, str) or not re.fullmatch("[0-9a-f]{32}", vid_hex):
@@ -156,8 +180,8 @@ class Sender:
             v = code.get(i, 0)
             gop = crypto.unwrap(seg_key(ms, vid, i, v), blobs[i, v], vid + struct.pack(">IB", i, v))
             new.append(crypto.wrap(crypto.recipient_seg_key(ck, vid, i), gop, vid + struct.pack(">I", i)))
-        manifest = json.dumps({"v": 2, "n": rec["n"], "fps": rec["fps"], "w": rec["w"], "h": rec["h"],
-                               "sizes": [len(x) for x in new]}).encode()
+        manifest = json.dumps({"v": 2, "n": rec["n"], "fps": rec["fps"], "seg": rec.get("seg", rec["fps"]),
+                               "w": rec["w"], "h": rec["h"], "sizes": [len(x) for x in new]}).encode()
         body2 = crypto.stream_seal(ck, vid, struct.pack(">I", len(manifest)) + manifest + b"".join(new))
         h2 = {"magic": "KPF1", "v": 2, "video_id": rec["video_id"], "copy_id": os.urandom(8).hex(),
               "sender_sign_pub": b64(self.sign_ks.public_bytes()), "sender_dh_pub": b64(self.dh_ks.public_bytes()),
@@ -201,7 +225,7 @@ class Sender:
         rec, ms, d0, d1 = refs or self.build_refs(kpf)
         w, h, fps = rec["w"], rec["h"], rec["fps"]
         leak = video.decode_luma(leak_path, w, h, fps)
-        y, best_shift = video.detect_bits(leak, d0, d1, rec["dual"], fps, h, search_shift)
+        y, best_shift = video.detect_bits(leak, d0, d1, rec["dual"], rec.get("seg", fps), h, search_shift)
         users = {name: {int(i): b for i, b in r["code"].items()} for name, r in rec["recipients"].items()
                  if only is None or name in only}
         return tardos.accuse(users, y, {int(i): p for i, p in rec["p"].items()}, false_accuse) | {

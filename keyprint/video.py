@@ -51,17 +51,21 @@ def decode_luma(path_or_bytes, w, h, fps=None):
     return a[:, :h]
 
 
+SEG_FRAMES = 15  # frames per watermark segment (= one GOP); manifests carry it as "seg"
+
+
 class Encoder:
     """Closed-GOP H.264 encoder: one IDR per `fps` frames, no B-frames, no scene cut,
     parameter sets repeated, so any GOP can be swapped for another encoded the same way."""
 
-    def __init__(self, w, h, fps, crf=23, preset="veryfast"):
+    def __init__(self, w, h, fps, crf=23, preset="veryfast", keyint=None):
+        keyint = keyint or fps
         fd, self.path = tempfile.mkstemp(suffix=".h264")
         os.close(fd)
         self.p = subprocess.Popen(
             ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p",
              "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
-             "-x264-params", f"keyint={fps}:min-keyint={fps}:scenecut=0:open-gop=0:bframes=0:repeat-headers=1",
+             "-x264-params", f"keyint={keyint}:min-keyint={keyint}:scenecut=0:open-gop=0:bframes=0:repeat-headers=1",
              "-f", "h264", self.path], stdin=subprocess.PIPE)
 
     def write(self, frames):
@@ -112,9 +116,12 @@ def _unit(x):
 
 
 def _mask(y):
-    """Perceptual weight: more mark in textured mid-tone areas, none in near-black/white."""
-    lp = cv2.GaussianBlur(y, (0, 0), 8)
-    act = cv2.GaussianBlur(np.abs(y - cv2.GaussianBlur(y, (0, 0), 2)), (0, 0), 8)
+    """Perceptual weight: more mark in textured mid-tone areas, none in near-black/white.
+    The sigma-8 smoothing is done at 1/4 resolution (same result up to interpolation, ~4x cheaper)."""
+    h, w = y.shape
+    sm = lambda x: cv2.resize(cv2.GaussianBlur(cv2.resize(x, (w // 4, h // 4), interpolation=cv2.INTER_AREA), (0, 0), 2),
+                              (w, h), interpolation=cv2.INTER_LINEAR)
+    lp, act = sm(y), sm(np.abs(y - cv2.GaussianBlur(y, (0, 0), 2)))
     m = np.clip(act / 4, .6, 1.6) * np.clip(lp / 64, .3, 1) * ((lp > 20) & (lp < 235))
     return _unit(m)
 
