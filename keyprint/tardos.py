@@ -52,13 +52,14 @@ def threshold(y, p, n_users, false_accuse):
 def accuse(users, y, p, false_accuse=1e-6):
     """users: {name: {segment: bit}}, y: {segment: soft bit in [-1,1]}, p: {segment: bias}."""
     m = len(y)
+    norm = math.sqrt(sum(v * v for v in y.values())) or math.inf   # display scale only
     out = []
     for name, code in users.items():
         s = sum(term(code[i], y[i], p[i]) for i in y if i in code)
         match = sum(1 for i in y if i in code and (code[i] == 1) == (y[i] > 0) and y[i] != 0)
-        out.append({"user": name, "score": s, "z": s / math.sqrt(m) if m else 0.0, "matched": match})
+        out.append({"user": name, "score": s, "z": s / norm, "matched": match})
     out.sort(key=lambda r: -r["z"])
     s_thr = threshold(y, p, len(users), false_accuse)
     accused = [r["user"] for r in out if r["score"] >= s_thr]
-    return {"ranking": out, "threshold": s_thr, "threshold_z": s_thr / math.sqrt(m) if m else math.inf,
+    return {"ranking": out, "threshold": s_thr, "threshold_z": s_thr / norm,
             "accused": accused, "usable_segments": m}

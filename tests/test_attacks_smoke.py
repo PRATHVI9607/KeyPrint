@@ -9,4 +9,5 @@ def test_attacks_smoke():
     assert set(res["summary"]) == {"reencode_crf30", "noise_sigma5"}
     for s in res["summary"].values():
         assert s["trials"] == 1 and s["errors"] == 0 and s["false_accusations"] == 0
+    assert res["summary"]["reencode_crf30"]["top1_rate"] == 1.0  # detector alive: leaker ranked first
     assert "| reencode_crf30 |" in attacks.markdown(res)

@@ -9,6 +9,7 @@ import hmac
 import json
 import os
 import struct
+import tempfile
 
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
@@ -74,8 +75,7 @@ def code_matches(a: str, b: str) -> bool:
 
 def write_private(path: str, data: bytes):
     """Atomic write (tmp + rename), mode 0600."""
-    tmp = f"{path}.{os.getpid()}.tmp"
-    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(path)), suffix=".tmp")   # mkstemp: mode 0600
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(data)

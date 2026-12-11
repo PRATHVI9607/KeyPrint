@@ -188,5 +188,8 @@ def test_trace_identifies_leaker_after_reencode(world):
     if not os.path.exists(P("meera.kpf")):
         asha.share(P("m.kpf"), "Meera", P("meera.kpf"))
     out = asha.trace(P("m.kpf"), P("leak.mp4"))
+    # 12 segments are too few to cross the 1e-6 accusation threshold (needs ~40+); the accusation
+    # itself is proven on a 60 s clip in test_app_e2e.py. Here: ranked first, never an innocent.
+    assert "Meera" not in out["accused"]
     assert out["ranking"][0]["user"] == "Ravi"
     assert out["ranking"][0]["matched"] > out["ranking"][1]["matched"]

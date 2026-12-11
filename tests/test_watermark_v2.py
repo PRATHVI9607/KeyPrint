@@ -63,3 +63,23 @@ def test_detect_crop15_resize(world):
 def test_detect_frame_drop10(world):
     keep = np.sort(np.random.default_rng(3).choice(len(world["leak"]), int(len(world["leak"]) * .9), replace=False))
     _check(world, world["leak"][keep])
+
+
+def test_negative_controls_give_small_u(world):
+    # Marked leaks give |u| ~ 0.5 (A: +1/2, B: -1/2). With no matching mark u is noise (~0.01
+    # measured), so mean |u| < 0.1 leaves 10x margin on both sides. Tested on u, not the tanh soft bit y:
+    # y divides u by the decoy *variance* and saturates at +-1 even for noise (reported to the maintainer).
+    A, B, d = world["A"], world["B"], world["d"]
+    full = video.read_yuv(str(d / "c.mp4"), W, H, FPS)
+    other = np.concatenate([video.embed(full[i * FPS:(i + 1) * FPS], +1 if BITS[i] else -1, 1.7,
+                                        video.mark_field(full[i * FPS:(i + 1) * FPS, :H], os.urandom(16)))[:, :H]
+                            for i in range(N)])
+    for name, leak in (("unmarked", _crf(full[:N * FPS, :H], 30)), ("other-key", _crf(other, 30))):
+        us = []
+        for i in range(N):
+            a, b = i * FPS, (i + 1) * FPS
+            Af, Bf = A[a:b].astype(np.float32), B[a:b].astype(np.float32)
+            st = video.segment_stat(leak[a:b].astype(np.float32), (Af + Bf) / 2, Af - Bf, H // 15)
+            if st:
+                us.append(abs(st[0]))
+        assert us and np.mean(us) < .1, (name, us)

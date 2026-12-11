@@ -8,6 +8,7 @@ import random
 import struct
 
 import numpy as np
+from cryptography.exceptions import InvalidTag
 import pytest
 
 from keyprint import container, crypto, face, scheduler, tardos, video
@@ -347,7 +348,7 @@ def test_ms_wrap_bound_to_video_id(env):
     r2 = json.load(open(f2))
     json.dump(dict(r2, ms=r1["ms"]), open(f2, "w"))       # splice record 1's wrapped ms into record 2
     try:
-        with pytest.raises(Exception):
+        with pytest.raises(InvalidTag):
             asha._record(h2["video_id"])
     finally:
         json.dump(r2, open(f2, "w"))

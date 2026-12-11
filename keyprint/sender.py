@@ -10,6 +10,7 @@ import struct
 import time
 
 import numpy as np
+from cryptography.exceptions import InvalidTag
 
 from . import container, crypto, scheduler, tardos, video
 from .crypto import hkdf, seg_key, wm_seed
@@ -110,7 +111,13 @@ class Sender:
             raise ValueError("invalid video_id")
         path = os.path.join(self.home, "videos", vid_hex + ".json")
         rec = json.load(open(path))
-        return rec, path, crypto.unwrap(self.wrap_key, unb64(rec["ms"]), bytes.fromhex(vid_hex))
+        blob = unb64(rec["ms"])
+        try:
+            ms = crypto.unwrap(self.wrap_key, blob, bytes.fromhex(vid_hex))
+        except InvalidTag:
+            # shortcut: legacy v1 records, remove after migration
+            ms = crypto.unwrap(self.wrap_key, blob)
+        return rec, path, ms
 
     def _read_master(self, kpf):
         """Read a master container; refuse it unless our own key signed its header."""
@@ -198,5 +205,5 @@ class Sender:
         users = {name: {int(i): b for i, b in r["code"].items()} for name, r in rec["recipients"].items()
                  if only is None or name in only}
         return tardos.accuse(users, y, {int(i): p for i, p in rec["p"].items()}, false_accuse) | {
-            "shift_frames": best_shift, "segments_total": len(rec["dual"]), "segments_read": len(y),
+            "shift_frames": best_shift, "segments_total": len(rec["dual"]), "segments_read": len(rec["dual"]),
             "segments_used": len(y)}

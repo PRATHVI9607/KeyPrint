@@ -250,7 +250,7 @@ def segment_stat(Ls, M, D, cell):
             dst[t][v] = qc - (mc @ qc) / (mc @ mc + 1e-9) * mc
     u = float((lt * dt).sum() / ((dt * dt).sum() + 1e-9))
     uk = []
-    for k in range(8):  # decoys: sign-flipped, spatially rolled difference
+    for k in range(32):  # decoys: sign-flipped, spatially rolled difference
         dk = (-1) ** k * np.roll(dt, (6 + 4 * k, 10 + 9 * k), (1, 2))
         uk.append((lt * dk).sum() / ((dk * dk).sum() + 1e-9))
     return u, float(np.mean(np.square(uk)))

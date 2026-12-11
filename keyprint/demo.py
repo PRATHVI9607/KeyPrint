@@ -22,7 +22,7 @@ def banner(s):
     print(f"\n=== {s}")
 
 
-def main(work="demo_out", seconds=60, fraction=0.65):
+def main(work="demo_out", seconds=60, fraction=1.0):
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
     P = lambda *a: os.path.join(work, *a)

@@ -21,7 +21,7 @@ from keyprint.receiver import GateError, Receiver
 from keyprint.sender import Sender
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-WORK = os.path.join(ROOT, "demo_state")
+WORK = os.environ.get("KEYPRINT_STATE_DIR") or os.path.join(ROOT, "demo_state")
 P = lambda *a: os.path.join(WORK, *a)
 META = P("meta.json")
 GATES = ["Header signature (sender pinned)", "Own capsule found, signed by sender", "Phone number + hardware key",
@@ -203,8 +203,8 @@ def page_protect():
         up = st.file_uploader("Video file (first 60 s used, scaled to 640x360)", type=["mp4", "mov", "mkv", "avi", "3gp"]) \
             if src.startswith("Upload") else None
     with c2:
-        frac = st.slider("Share of segments stored as A/B (dual)", 0.2, 1.0, 0.65, 0.05,
-                         help="Light 0.4, balanced 0.65, strict 1.0 (PRD section 11)")
+        frac = st.slider("Share of segments stored as A/B (dual)", 0.2, 1.0, 1.0, 0.05,
+                         help="Light 0.4, balanced 0.65, strict 1.0 (PRD section 11). Strict 1.0 recommended for clips under 2 min: fewer marked segments can't reach the accusation threshold")
     if st.button("Protect video", type="primary"):
         shutil.rmtree(WORK, ignore_errors=True)
         os.makedirs(WORK)
