@@ -9,3 +9,4 @@ ffmpeg/
 *.pyc
 *.zip
 uv.lock.bak
+demo_assets/

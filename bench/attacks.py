@@ -71,13 +71,12 @@ def drop_frames(L, rng):
 
 def collude(kind):
     def f(Ls, rng):
-        S = np.stack(Ls)
-        if kind == "avg": return S.mean(0)
-        if kind == "min": return S.min(0)
-        if kind == "max": return S.max(0)
-        if kind == "majority": return np.median(S, 0)
-        out = S[0].copy()  # interleave: frame t from colluder t mod k
-        for t in range(len(out)): out[t] = S[t % len(S), t]
+        # frame by frame: stacking k full clips as float needs k x several GB and OOM-killed the host
+        op = {"avg": lambda s: s.mean(0), "min": lambda s: s.min(0), "max": lambda s: s.max(0),
+              "majority": lambda s: np.median(s, 0)}.get(kind)
+        out = np.empty(Ls[0].shape, np.uint8)
+        for t in range(len(out)):
+            out[t] = u8(op(np.stack([L[t] for L in Ls]).astype(np.float32))) if op else Ls[t % len(Ls)][t]  # else interleave
         return out
     return f
 
@@ -130,14 +129,15 @@ def trial(world, attack, seed, idx):
     k = fn[0] if kind == "collude" else 1
     culprits = [names[(seed + j) % len(names)] for j in range(k)]
     out = P(f"atk_{attack}.mp4")
-    ref_luma = video.decode_luma(P(culprits[0] + ".mp4"), W, H, FPS).astype(np.float32)
+    ref_luma = video.decode_luma(P(culprits[0] + ".mp4"), W, H, FPS)  # uint8: 4x less RAM than float
     if kind == "ffmpeg":
-        fn(P(culprits[0] + ".mp4"), out); atk = None
+        fn(P(culprits[0] + ".mp4"), out)
     elif kind == "luma":
-        atk = fn(ref_luma, rng); write_luma(atk, out)
+        write_luma(fn(ref_luma.astype(np.float32), rng), out)
     else:
-        Ls = [video.decode_luma(P(c + ".mp4"), W, H, FPS).astype(np.float32) for c in culprits]
-        T = min(map(len, Ls)); atk = fn[1]([L[:T] for L in Ls], rng); write_luma(atk, out)
+        Ls = [ref_luma] + [video.decode_luma(P(c + ".mp4"), W, H, FPS) for c in culprits[1:]]
+        T = min(map(len, Ls)); write_luma(fn[1]([L[:T] for L in Ls], rng), out)
+        del Ls
     cap = {}
     orig = tardos.accuse
     tardos.accuse = lambda users, y, p, fa=1e-6: (cap.update(y=dict(y)), orig(users, y, p, fa))[1]
@@ -150,7 +150,9 @@ def trial(world, attack, seed, idx):
     yb = {i: int(v > 0) for i, v in y.items() if abs(v) > .5}
     ber = float(np.mean([all(code[c][i] != b for c in culprits) for i, b in yb.items()])) if yb else 1.0
     try:
-        a, b = (video.decode_luma(out, W, H, FPS)[:len(ref_luma)].astype(np.float32), ref_luma[:len(video.decode_luma(out, W, H, FPS))])
+        a = video.decode_luma(out, W, H, FPS)
+        n = min(len(a), len(ref_luma))
+        a, b = a[:n:10].astype(np.float32), ref_luma[:n:10].astype(np.float32)  # every 10th frame bounds RAM
         ps = video.psnr(a, b) if a.shape == b.shape else float("nan")
     except Exception:
         ps = float("nan")
