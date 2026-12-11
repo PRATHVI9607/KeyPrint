@@ -57,16 +57,19 @@ flowchart LR
 The mean z is identical across most single-leaker attacks because every segment is read with full confidence
 (the soft score saturates). The attack did not reduce the signal enough to matter.
 
-### Breaking it ourselves (harsher attacks, 1 seed unless noted)
+### Breaking it ourselves (harsher attacks, 3 seeds after the mirror fix)
 
-| Attack | Result before fix | Result after fix |
-|---|---|---|
-| Crop 40% + CRF 40 | accused (z 6.8 vs 4.9) | see [results/attacks_harsh.md](../results/attacks_harsh.md) |
-| Downscale to 160x90 + CRF 40 | accused (z 7.9 vs 5.0) | same |
-| Noise 40 + blur 4 + CRF 40 | accused (z 7.9 vs 5.0) | same |
-| Rotate 5 degrees | accused (z 7.9 vs 5.0) | same |
-| **Mirror (horizontal flip)** | **escaped: nobody accused** | fixed: tracer now undoes mirror / vertical flip |
-| Unmarked original (control) | nobody accused | nobody accused |
+| Attack | Leaker accused | False accusations | Mean z |
+|---|---|---|---|
+| Mirror (horizontal flip) | 3/3 (escaped before the fix) | 0 | 8.68 |
+| Rotate 5 degrees | 3/3 | 0 | 8.68 |
+| Crop 40% + CRF 40 | 3/3 | 0 | 7.55 (23% of segments unreadable) |
+| Downscale to 160x90 + CRF 40 | 3/3 | 0 | 8.68 |
+| Noise 40 + blur 4 + CRF 40 | 3/3 | 0 | 8.68 |
+| Unmarked original (control, 1 seed) | nobody accused | 0 | 0.53 |
+
+Full table: [results/attacks_harsh.md](../results/attacks_harsh.md). The mirror escape was found by us and fixed:
+the tracer now tests the leak as-is, mirrored, upside-down and both, and keeps the best match before reading marks.
 
 ### Old watermark (v1) for comparison
 
