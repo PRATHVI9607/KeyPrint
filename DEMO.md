@@ -6,6 +6,7 @@ comparison with methods used today.
 **Length:** about 8 to 10 minutes, plus questions.
 **What it proves:** the architecture works end to end (protect → enrol → share → open → trace), the container
 refuses every attack we throw at it, and KeyPrint holds protections that current methods do not.
+**How it works and what to say:** [EXPLANATION.md](EXPLANATION.md).
 **What it is not:** the Android app. It runs the reference implementation in Python on a laptop.
 
 ---

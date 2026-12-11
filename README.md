@@ -50,7 +50,7 @@ uv run streamlit run app.py      # demo app at http://localhost:8501
 uv run python -m keyprint.demo   # same flow, command line
 ```
 
-Presenter guide: [DEMO.md](DEMO.md). Full requirements and design: [docs/PRD.md](docs/PRD.md).
+Presenter guide: [DEMO.md](DEMO.md) (what to click) and [EXPLANATION.md](EXPLANATION.md) (what to say, how it works). Full requirements and design: [docs/PRD.md](docs/PRD.md).
 
 ## Results (measured on a 12-core Linux laptop, software x264)
 
