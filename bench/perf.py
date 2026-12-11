@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes  # noqa: E402
 
 from keyprint import compare_live, crypto, face, video  # noqa: E402
+from keyprint.crypto import wm_seed  # noqa: E402
 from keyprint.receiver import Receiver  # noqa: E402
 from keyprint.sender import Sender  # noqa: E402
 
@@ -130,7 +131,7 @@ def op_s3(src, out_plain, out_enc, key, ms, vid, alpha, seed):
     enc = video.Encoder(W, H, FPS, 23)
     for i in range(nseg):
         sign = +1 if rng.randrange(2) == 0 else -1
-        enc.write(video.embed(frames[i * FPS:(i + 1) * FPS], sign, alpha, video.pattern(ms, vid, i, W, H)))
+        enc.write(video.embed(frames[i * FPS:(i + 1) * FPS], sign, alpha, video.mark_field(frames[i * FPS:(i + 1) * FPS, :H], wm_seed(ms, vid, i))))
     video.mux_mp4(enc.finish(), FPS, out_plain)
     open(out_enc, "wb").write(crypto.stream_seal(key, b"", open(out_plain, "rb").read()))
 

@@ -1,4 +1,5 @@
 """Adversarial and statistical tests. Each test names the attack it covers (K-numbers refer to PRD.md section 10)."""
+import itertools
 import json
 import re
 import stat
@@ -193,7 +194,7 @@ def _accuse_rate(m, users, t, err=0.0, trials=800, seed=11):
     caught = false = 0
     for _ in range(trials):
         codes = {u: {i: int(rng.random() < p[i]) for i in range(m)} for u in range(users)}
-        y = {i: b ^ int(rng.random() < err) for i, b in codes[0].items()}
+        y = {i: 2 * (b ^ int(rng.random() < err)) - 1 for i, b in codes[0].items()}
         r = tardos.accuse(codes, y, p, 1e-6)
         caught += 0 in r["accused"]
         false += sum(1 for a in r["accused"] if a != 0)
@@ -212,8 +213,8 @@ def test_uniform_codes_survive_five_percent_errors_with_60_segments():
 
 
 def test_textbook_tardos_bias_needs_far_more_segments():
-    """Pins a finding: with cutoff 0.05, 39 segments are NOT enough for strict (1e-6) accusation."""
-    caught, false = _accuse_rate(39, 10, 0.05, trials=600)
+    """Pins a finding: with cutoff 0.05 (Chernoff threshold), 20 segments are NOT enough for strict (1e-6) accusation."""
+    caught, false = _accuse_rate(20, 10, 0.05, trials=600)
     assert caught < 0.6 and false == 0
 
 
@@ -221,7 +222,7 @@ def test_innocent_scores_are_standardised():
     rng = np.random.default_rng(1)
     m, trials = 60, 4000
     p = _p(rng, m, 0.2)
-    y = {i: int(rng.random() < 0.5) for i in range(m)}
+    y = {i: 2 * int(rng.random() < 0.5) - 1 for i in range(m)}
     z = [sum(tardos.term(int(rng.random() < p[i]), y[i], p[i]) for i in range(m)) / np.sqrt(m) for _ in range(trials)]
     assert abs(np.mean(z)) < 0.08 and 0.9 < np.std(z) < 1.1
 
@@ -243,21 +244,31 @@ def test_short_code_has_40_bits_by_construction():
     assert 4 * len(c.replace("-", "")) >= 40
 
 
-def test_tardos_threshold_conservative_monte_carlo():
-    """>=2e6 innocent trials on heavy-tailed biases: empirical per-user false-accuse rate <= nominal."""
+@pytest.mark.parametrize("kind", ["heavy_hard", "nuida_soft"])
+def test_tardos_threshold_conservative_monte_carlo(kind):
+    """>=2e6 innocent trials: empirical per-user false-accuse rate <= nominal (Chernoff is exact-valid)."""
     rng = np.random.default_rng(7)
     m, N, fa = 12, 10, 1e-3
-    p = _p(rng, m, 0.05)
-    y = {i: int(rng.random() < 0.5) for i in range(m)}
-    thr = tardos.accuse({u: {} for u in range(N)}, y, p, fa)["threshold_z"]
+    if kind == "heavy_hard":
+        p = _p(rng, m, 0.05)
+        y = {i: 2 * int(rng.random() < 0.5) - 1 for i in range(m)}
+    else:
+        m = 40
+        p = {i: float(rng.choice(tardos.NUIDA)) for i in range(m)}
+        y = {i: float(rng.uniform(-1, 1)) for i in range(m)}
+    thr = tardos.accuse({u: {} for u in range(N)}, y, p, fa)["threshold"]
     pv = np.array([p[i] for i in range(m)])
     yv = np.array([y[i] for i in range(m)])
     g1, g0 = np.sqrt((1 - pv) / pv), np.sqrt(pv / (1 - pv))
+    if kind == "heavy_hard":  # bound is nearly tight here, so check exactly: enumerate all 2^12 words
+        X = np.array(list(itertools.product([0, 1], repeat=m)), bool)
+        S = (yv * np.where(X, g1, -g0)).sum(1)
+        assert np.prod(np.where(X, pv, 1 - pv), 1)[S >= thr].sum() <= fa / N
+        return
     hits, trials = 0, 2_000_000
     for _ in range(4):
         x = rng.random((trials // 4, m)) < pv
-        t = np.where(yv == 1, np.where(x, g1, -g0), np.where(~x, g0, -g1))
-        hits += int((t.sum(1) / np.sqrt(m) >= thr).sum())
+        hits += int(((yv * np.where(x, g1, -g0)).sum(1) >= thr).sum())
     assert hits / trials <= fa / N
 
 

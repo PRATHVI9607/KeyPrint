@@ -10,7 +10,7 @@ culprit; ber = share of read segments whose observed bit matches no culprit's bi
 leaker: plain bit error rate); erased = share of dual segments the detector could not use.
 Attacker conveniences (known segment boundaries for removal) favour the attacker.
 
-Usage: uv run python bench/attacks.py [--seeds 5] [--seconds 20] [--recipients 5] [--only a,b]
+Usage: uv run python -m bench.attacks [--trials 5] [--seconds 120] [--users 5] [--only a,b]
 """
 import argparse, json, os, shutil, subprocess, sys, tempfile, time
 
@@ -147,14 +147,15 @@ def trial(world, attack, seed, idx):
         tardos.accuse = orig
     rk = {r["user"]: r["z"] for r in res["ranking"]}
     y = cap.get("y", {})
-    ber = float(np.mean([all(code[c][i] != b for c in culprits) for i, b in y.items()])) if y else 1.0
+    yb = {i: int(v > 0) for i, v in y.items() if abs(v) > .5}
+    ber = float(np.mean([all(code[c][i] != b for c in culprits) for i, b in yb.items()])) if yb else 1.0
     try:
         a, b = (video.decode_luma(out, W, H, FPS)[:len(ref_luma)].astype(np.float32), ref_luma[:len(video.decode_luma(out, W, H, FPS))])
         ps = video.psnr(a, b) if a.shape == b.shape else float("nan")
     except Exception:
         ps = float("nan")
     return dict(seed=seed, culprits=culprits, top1=res["ranking"][0]["user"] in culprits,
-                accused=any(c in res["accused"] for c in culprits),
+                accused=any(c in res["accused"] for c in culprits), caught=float(np.mean([c in res["accused"] for c in culprits])),
                 false=sum(u not in culprits for u in res["accused"]),
                 z=max(rk[c] for c in culprits), ber=ber, shift=res["shift_frames"],
                 erased=1 - res["usable_segments"] / res["segments_total"], thr=res["threshold_z"], psnr=ps)
@@ -172,33 +173,33 @@ def run(seeds=5, seconds=20, recipients=5, only=None, log=print):
                 try:
                     rows[a].append(trial(w, a, s, i))
                 except Exception as e:  # a failed trace is a failed attack-resistance trial, recorded not hidden
-                    rows[a].append(dict(seed=s, error=repr(e)[:200], top1=False, accused=False, false=0, z=float("nan"), ber=1.0, erased=1.0, psnr=float("nan")))
+                    rows[a].append(dict(seed=s, error=repr(e)[:200], top1=False, accused=False, caught=0.0, false=0, z=float("nan"), ber=1.0, erased=1.0, psnr=float("nan")))
             log(f"seed {s} done {time.time() - t0:.0f}s")
         finally:
             shutil.rmtree(work, ignore_errors=True)
     summ = {}
     for a, r in rows.items():
         m = lambda k: float(np.nanmean([x[k] for x in r])) if not all(np.isnan(x[k]) for x in r) else float("nan")
-        summ[a] = dict(trials=len(r), top1_rate=m("top1"), accused_rate=m("accused"), false_accusations=int(sum(x["false"] for x in r)),
+        summ[a] = dict(trials=len(r), top1_rate=m("top1"), accused_rate=m("accused"), colluders_caught=m("caught"), false_accusations=int(sum(x["false"] for x in r)),
                        mean_z=m("z"), ber=m("ber"), erased=m("erased"), psnr_db=m("psnr"), errors=sum("error" in x for x in r))
-    cfg = dict(seeds=seeds, seconds=seconds, recipients=recipients, false_accuse=1e-6, alpha=1.5, cutoff=0.5, clip="synth_clip")
+    cfg = dict(seeds=seeds, seconds=seconds, recipients=recipients, false_accuse=1e-6, alpha=1.7, bias='nuida', clip="synth_clip")
     return dict(config=cfg, summary=summ, trials=rows)
 
 
 def markdown(res):
     c = res["config"]
     L = [f"# Attack robustness\n", f"{c['seeds']} seeds x {c['recipients']} recipients, {c['seconds']} s clip (= {c['seconds']} dual segments), alpha={c['alpha']}, "
-         f"false-accuse target {c['false_accuse']}. Collusion rows: culprit = any colluder; z = best colluder. BER = observed bits matching no culprit.\n",
-         "| attack | trials | top1 | accused | false acc. | mean z | BER | erased | PSNR dB | errors |", "|---|---|---|---|---|---|---|---|---|---|"]
+         f"false-accuse target {c['false_accuse']}. Collusion rows: accused/top1 = any colluder; per-colluder caught = mean share of colluders accused; z = best colluder. BER = observed bits matching no culprit.\n",
+         "| attack | trials | top1 | accused | per-colluder caught | false acc. | mean z | BER | erased | PSNR dB | errors |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for a, s in res["summary"].items():
-        L.append(f"| {a} | {s['trials']} | {s['top1_rate']:.2f} | {s['accused_rate']:.2f} | {s['false_accusations']} | {s['mean_z']:.2f} | {s['ber']:.2f} | {s['erased']:.2f} | {s['psnr_db']:.1f} | {s['errors']} |")
+        L.append(f"| {a} | {s['trials']} | {s['top1_rate']:.2f} | {s['accused_rate']:.2f} | {s['colluders_caught']:.2f} | {s['false_accusations']} | {s['mean_z']:.2f} | {s['ber']:.2f} | {s['erased']:.2f} | {s['psnr_db']:.1f} | {s['errors']} |")
     return "\n".join(L) + "\n"
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seeds", type=int, default=5); ap.add_argument("--seconds", type=int, default=20)
-    ap.add_argument("--recipients", type=int, default=5); ap.add_argument("--only")
+    ap.add_argument("--trials", "--seeds", dest="seeds", type=int, default=5); ap.add_argument("--seconds", type=int, default=120)
+    ap.add_argument("--users", "--recipients", dest="recipients", type=int, default=5); ap.add_argument("--only")
     a = ap.parse_args()
     res = run(a.seeds, a.seconds, a.recipients, a.only.split(",") if a.only else None)
     os.makedirs("results", exist_ok=True)

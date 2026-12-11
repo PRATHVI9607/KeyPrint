@@ -56,7 +56,7 @@ def main(work="bench_out", profiles="light,balanced,strict", seconds=60, n_recip
     ms, vid = os.urandom(32), os.urandom(16)
     t = time.time(); enc = video.Encoder(W, H, FPS, 23)
     for i in range(nseg):
-        enc.write(video.embed(frames[i*FPS:(i+1)*FPS], random.choice((1, -1)), 1.5, video.pattern(ms, vid, i, W, H)))
+        enc.write(video.embed(frames[i*FPS:(i+1)*FPS], random.choice((1, -1)), 1.5, video.mark_field(frames[i * FPS:(i + 1) * FPS, :H], wm_seed(ms, vid, i))))
     r3 = enc.finish(); t3 = time.time() - t
     out["schemes"]["S3 re-encode per recipient"] = dict(sender_s_per_recipient=round(t3, 1), bytes_per_recipient=len(r3),
         x_size_per_recipient=round(len(r3) / len(raw), 2), add_recipient_s=round(t3, 1), add_recipient_bytes=len(r3),

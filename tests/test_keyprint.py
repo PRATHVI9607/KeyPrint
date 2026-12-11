@@ -70,7 +70,7 @@ def test_tardos_innocent_scores_are_standardised():
     rng = np.random.default_rng(1)
     m, trials = 60, 4000
     p = {i: float(rng.uniform(0.05, 0.95)) for i in range(m)}
-    y = {i: int(rng.random() < 0.5) for i in range(m)}
+    y = {i: 2 * int(rng.random() < 0.5) - 1 for i in range(m)}
     z = []
     for _ in range(trials):
         code = {i: int(rng.random() < p[i]) for i in range(m)}

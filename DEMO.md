@@ -41,7 +41,7 @@ or `sudo apt install ffmpeg` on Linux.
 ```
 uv run pytest -q
 ```
-It should print **31 passed** (about 20 to 40 s). If it does, the crypto, the video pipeline and FFmpeg all work.
+It should print **49 passed** (about 1 minute). If it does, the crypto, the video pipeline and FFmpeg all work.
 
 ### 1.4 Start the app
 
@@ -61,7 +61,7 @@ A browser tab opens at http://localhost:8501. **Allow camera access** when the b
 
 ## 2. Before you present: checklist
 
-- [ ] `uv run pytest -q` says 31 passed on the presenting laptop
+- [ ] `uv run pytest -q` says 49 passed on the presenting laptop
 - [ ] App open in the browser, camera allowed, laptop on charge
 - [ ] Overview page showing, demo reset
 - [ ] A teammate ready to be "Meera" on camera (and someone to be the "intruder")
@@ -108,12 +108,12 @@ Each step lists **Do** (the exact clicks), **You should see** (what appeared in 
 2. Name **Meera**, number `+91 98450 22222` → Camera → your teammate's face → **Enrol**.
 3. Name **Mallory** → Simulated → tick **"Simulate an attacker swapping the key"** → **Enrol**.
 
-**You should see:** a 6-digit code for each person and "enrolled" for Ravi and Meera. For Mallory:
+**You should see:** a 12-character code (4-4-4) for each person and "enrolled" for Ravi and Meera. For Mallory:
 **Refused: short code mismatch**.
 
 **Say:**
 > "Each recipient's phone makes its own key and keeps the face template **on that phone only**. The face is never put
-> inside the video. Both people compare a six-digit code, so if someone swaps the key on the way, like Mallory here,
+> inside the video. Both people compare a 12-character code, so if someone swaps the key on the way, like Mallory here,
 > enrolment is refused."
 
 *If the camera fails:* use **Upload photos** or **Simulated**. The rest of the demo works the same.
@@ -177,7 +177,7 @@ Each step lists **Do** (the exact clicks), **You should see** (what appeared in 
 It takes about 10 to 20 s.
 
 **You should see:** **Accused: Ravi**, and actually leaked by Ravi. In the bar chart, Ravi is about
-**z = 6.2**, above the dashed threshold line (about 4.9), and Meera is around 0.
+just above the dashed threshold line (in our run z = 4.36 against 4.27; protect with the slider at 0.8 or higher for a clear margin), and Meera is around 0.
 
 **Say:**
 > "Ravi plays his copy, re-encodes it and posts it. The sender reads the hidden mark in each doubled segment and
@@ -217,10 +217,10 @@ It takes about 10 to 20 s.
 
 **Do:** **8 · Correctness** → **Run the test suite now**.
 
-**You should see:** **31 passed**.
+**You should see:** **49 passed**.
 
 **Say:**
-> "Thirty-one automated tests. Each one is an attack or a property from the PRD: bit flips, truncation, capsule
+> "Forty-nine automated tests. Each one is an attack or a property from the PRD: bit flips, truncation, capsule
 > swaps, a face check before decryption, tracing. All pass."
 
 ---

@@ -11,27 +11,12 @@ import time
 
 import numpy as np
 
-from . import container, crypto, scheduler, video
-from .crypto import hkdf, seg_key
+from . import container, crypto, scheduler, tardos, video
+from .crypto import hkdf, seg_key, wm_seed
 
 b64 = lambda b: base64.b64encode(b).decode()
 unb64 = lambda s: base64.b64decode(s)
 norm_number = lambda n: "".join(ch for ch in n if ch.isdigit() or ch == "+")
-
-
-def _align(leak, d0, d1, search):
-    """Frame offset between a leaked copy and the sender's reference: minimise the difference
-    of small thumbnails over sample frames, which does not depend on the mark itself."""
-    import cv2
-    T = min(len(leak), len(d0))
-    idx = np.linspace(search + 1, T - search - 2, 24).astype(int)
-    th = lambda f: cv2.resize(f, (32, 18), interpolation=cv2.INTER_AREA).astype(np.float32)
-    R = [(th(d0[t]) + th(d1[t])) / 2 for t in idx]
-    costs = {}
-    for sh in range(-search, search + 1):
-        costs[sh] = float(np.mean([np.mean((th(leak[t + sh]) - r) ** 2) for t, r in zip(idx, R)]))
-    best = min(costs, key=costs.get)
-    return 0 if costs[0] <= costs[best] * 1.05 + 0.5 else best
 
 
 class Sender:
@@ -65,7 +50,7 @@ class Sender:
         crypto.write_json(self.cpath, self.contacts)
 
     # ---------------------------------------------------------------- protect (M1, M2, M5, M6)
-    def protect(self, src, out, fraction=0.5, alpha=1.5, crf=23, fps=30, w=640, h=360, max_seconds=None, cutoff=0.5):
+    def protect(self, src, out, fraction=0.5, alpha=1.7, crf=23, fps=30, w=640, h=360, max_seconds=None):
         t0 = time.time()
         frames = video.read_yuv(src, w, h, fps, max_seconds)
         nseg = len(frames) // fps
@@ -80,9 +65,9 @@ class Sender:
         for i in range(nseg):
             seg = frames[i * fps:(i + 1) * fps]
             if i in dset:
-                pat = video.pattern(ms, vid, i, w, h)
-                enc0.write(video.embed(seg, +1, alpha, pat))
-                enc1.write(video.embed(seg, -1, alpha, pat))
+                delta = video.mark_field(seg[:, :h], wm_seed(ms, vid, i))
+                enc0.write(video.embed(seg, +1, alpha, delta))
+                enc1.write(video.embed(seg, -1, alpha, delta))
             else:
                 enc0.write(seg)
                 enc1.write(gray)  # cheap filler so GOP index equals segment index
@@ -112,12 +97,8 @@ class Sender:
         container.write(out, header, body, [])
         t_end = time.time()
 
-        # cutoff 0.5 = uniform code words (best for a single leaker). Smaller values give the
-        # textbook Tardos bias, which resists collusion better but needs far more segments.
-        lo = cutoff
-        p = {str(i): (0.5 if lo >= 0.5 else
-                      math.sin(random.SystemRandom().uniform(math.asin(math.sqrt(lo)), math.acos(math.sqrt(lo)))) ** 2)
-             for i in dual}
+        # Nuida bias: two-point code, resists 3 colluders far better than uniform words
+        p = {str(i): random.SystemRandom().choice(tardos.NUIDA) for i in dual}
         rec = {"video_id": vid.hex(), "ms": b64(crypto.wrap(self.wrap_key, ms, vid)), "n": nseg, "fps": fps, "w": w, "h": h,
                "dual": dual, "alpha": alpha, "p": p, "recipients": {}, "merkle_root": root.hex()}
         crypto.write_json(os.path.join(self.home, "videos", vid.hex() + ".json"), rec)
@@ -210,32 +191,12 @@ class Sender:
         return rec, ms, video.decode_luma(s0, w, h), video.decode_luma(s1, w, h)
 
     def trace(self, kpf, leak_path, refs=None, false_accuse=1e-6, search_shift=20, only=None):
-        from . import tardos
         rec, ms, d0, d1 = refs or self.build_refs(kpf)
-        w, h, fps, n = rec["w"], rec["h"], rec["fps"], rec["n"]
-        vid = bytes.fromhex(rec["video_id"])
+        w, h, fps = rec["w"], rec["h"], rec["fps"]
         leak = video.decode_luma(leak_path, w, h, fps)
-        T = min(len(leak), len(d0))
-        dual = rec["dual"]
-        pats = {i: video.pattern(ms, vid, i, w, h) for i in dual}
-
-        def seg_scores(shift, segs):
-            out = {}
-            for i in segs:
-                a, b = i * fps, (i + 1) * fps
-                if a + shift < 0 or b + shift > T or b > len(d0):
-                    continue
-                ref = (d0[a:b].astype(np.float32) + d1[a:b].astype(np.float32)) / 2
-                out[i] = video.segment_score(leak[a + shift:b + shift], ref, pats[i])
-            return out
-
-        best_shift = _align(leak, d0, d1, search_shift)
-        sc = seg_scores(best_shift, dual)
-        scale = float(np.median([abs(v) for v in sc.values()])) if sc else 0.0
-        tau = min(0.25 * rec["alpha"], 0.3 * scale)
-        y = {i: (0 if s > 0 else 1) for i, s in sc.items() if abs(s) >= tau}
+        y, best_shift = video.detect_bits(leak, d0, d1, rec["dual"], fps, h, search_shift)
         users = {name: {int(i): b for i, b in r["code"].items()} for name, r in rec["recipients"].items()
                  if only is None or name in only}
         return tardos.accuse(users, y, {int(i): p for i, p in rec["p"].items()}, false_accuse) | {
-            "shift_frames": best_shift, "segments_total": len(dual), "segments_read": len(sc),
+            "shift_frames": best_shift, "segments_total": len(rec["dual"]), "segments_read": len(y),
             "segments_used": len(y)}

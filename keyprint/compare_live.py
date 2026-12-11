@@ -106,9 +106,11 @@ def run(src, work, recipients=8, alpha=1.5, fraction=0.65, log=print):
     leaker3 = "P3"
     t = time.time()
     enc = video.Encoder(W, H, FPS, 23)
+    deltas = {}
     for i in range(nseg):
         sign = +1 if codes3[leaker3][i] == 0 else -1
-        enc.write(video.embed(frames[i * FPS:(i + 1) * FPS], sign, alpha, video.pattern(ms3, vid3, i, W, H)))
+        deltas[i] = video.mark_field(frames[i * FPS:(i + 1) * FPS, :H], crypto.wm_seed(ms3, vid3, i))
+        enc.write(video.embed(frames[i * FPS:(i + 1) * FPS], sign, alpha, deltas[i]))
     r3 = enc.finish()
     video.mux_mp4(r3, FPS, P("s3_plain.mp4"))
     k3 = os.urandom(32)
@@ -201,10 +203,11 @@ def run(src, work, recipients=8, alpha=1.5, fraction=0.65, log=print):
     for i in range(nseg):
         a, b = i * FPS, (i + 1) * FPS
         if b <= len(leak):
-            sc[i] = video.segment_score(leak[a:b], src_luma[a:b], video.pattern(ms3, vid3, i, W, H))
+            d = leak[a:b].astype(np.float32) - src_luma[a:b]
+            sc[i] = float(((d - d.mean(axis=(1, 2), keepdims=True)) * deltas[i]).mean())
     scale = float(np.median([abs(v) for v in sc.values()]))
     tau = min(0.25 * alpha, 0.3 * scale)
-    y = {i: (0 if v > 0 else 1) for i, v in sc.items() if abs(v) >= tau}
+    y = {i: (-1 if v > 0 else 1) for i, v in sc.items() if abs(v) >= tau}
     o3 = tardos.accuse(codes3, y, {i: 0.5 for i in range(nseg)})
     z3 = {x["user"]: round(x["z"], 2) for x in o3["ranking"]}
     r["S3"] = cell(o3["accused"] == [leaker3],
