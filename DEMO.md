@@ -293,6 +293,6 @@ about 190 to 300 (PRD table 11.3). With short clips we can report a ranking, not
 | `keyprint/` | Reference implementation: `sender.py`, `receiver.py`, `container.py`, `crypto.py`, `video.py`, `tardos.py` |
 | `keyprint/face_real.py` | Real face check (YuNet + SFace) and the head-turn liveness check |
 | `keyprint/compare_live.py` | Live comparison against current methods |
-| `tests/` | 31 tests |
+| `tests/` | 49 tests |
 | `docs/PRD.md` | Product requirements document |
 | `results/compare_live.json` | Last saved comparison result |
